@@ -49,30 +49,87 @@ img, canvas, video, svg {
 }
 
 .main-area.home-visible {
+  min-height: 220vh;
+  min-height: 220svh;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
+    url("../images/2.PNG") center / cover no-repeat;
+}
+
+.main-area.home-visible .hero {
+  top: 38vh;
+  left: clamp(64px, 7vw, 112px);
+}
+
+.main-area.home-visible .hero h1 {
+  font-size: clamp(56px, 4.5vw, 82px);
+  letter-spacing: clamp(6px, 0.45vw, 8px);
+}
+
+.main-area.projects-visible {
+  min-height: 100vh;
   background: #fff;
 }
 
-.home-artwork {
+.main-area.projects-visible .hero {
+  top: 22vh;
+  right: clamp(40px, 7vw, 112px);
+  left: clamp(40px, 7vw, 112px);
+  max-width: 760px;
+  transform: none;
+}
+
+.main-area.projects-visible .hero > p {
+  display: none;
+}
+
+.project-statement {
+  display: none;
+}
+
+.main-area.projects-visible .project-statement {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+  margin-top: 28px;
+  color: #222;
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 2;
+}
+
+.project-statement p {
+  margin: 0;
+  font-size: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  opacity: 1;
+}
+
+.profile-artwork {
   display: none;
   position: absolute;
   top: 50%;
-  right: clamp(36px, 8vw, 110px);
+  right: clamp(50px, 6vw, 100px);
   z-index: 1;
-  width: min(38%, 500px);
+  width: min(38%, 520px);
   max-height: 72vh;
-  aspect-ratio: 1;
+  align-items: center;
   overflow: hidden;
   transform: translateY(-50%);
 }
 
-.main-area.home-visible .home-artwork {
-  display: block;
+.main-area.profile-visible .profile-artwork {
+  display: flex;
 }
 
-.home-artwork img {
+.profile-artwork img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 1;
   object-fit: contain;
   filter: grayscale(100%);
 }
@@ -458,6 +515,25 @@ img, canvas, video, svg {
 .hero.hero--section p {
   transform: translateY(-2px);
   opacity: 1;
+}
+
+.main-area.profile-visible .hero {
+  top: 50%;
+  left: clamp(50px, 6vw, 100px);
+  max-width: min(38%, 520px);
+  transform: translateY(-50%);
+}
+
+.main-area.profile-visible .hero h1 {
+  font-size: clamp(40px, 3.8vw, 60px);
+  letter-spacing: clamp(6px, 0.8vw, 12px);
+  transform: none;
+}
+
+.main-area.profile-visible .hero p {
+  margin-top: 20px;
+  letter-spacing: 1.2px;
+  transform: none;
 }
 
 .main-area.artwork-visible .hero {
@@ -1090,26 +1166,61 @@ img, canvas, video, svg {
     padding: 28px 20px 150px;
   }
 
-  .home-artwork {
-    top: 36%;
+  .profile-artwork {
+    top: 38vh;
     right: 20px;
     left: 20px;
     width: auto;
     max-height: none;
-    height: 46%;
+    height: 42vh;
     transform: none;
   }
 
-  .main-area.home-visible .hero {
-    top: 17%;
+  .main-area.profile-visible .hero {
+    top: 14vh;
     left: 20px;
+    right: 20px;
+    transform: none;
+  }
+
+  .main-area.profile-visible .hero h1 {
+    font-size: clamp(30px, 8vw, 38px);
+    letter-spacing: clamp(6px, 2.4vw, 12px);
+  }
+
+  .main-area.home-visible .hero {
+    top: 14vh;
+    left: 32px;
     right: 20px;
     transform: none;
   }
 
   .main-area.home-visible .hero h1 {
-    font-size: 30px;
+    font-size: 44px;
     letter-spacing: 8px;
+  }
+
+  .main-area.projects-visible {
+    min-height: max(100svh, 760px);
+  }
+
+  .main-area.projects-visible .hero {
+    top: 13vh;
+    right: 20px;
+    left: 20px;
+    max-width: none;
+  }
+
+  .main-area.projects-visible .hero h1 {
+    font-size: clamp(30px, 8vw, 38px);
+    letter-spacing: clamp(4px, 1.5vw, 8px);
+  }
+
+  .main-area.projects-visible .project-statement {
+    gap: 14px;
+    margin-top: 24px;
+    font-size: 15px;
+    line-height: 1.9;
   }
 
   .side-area {
@@ -1386,11 +1497,15 @@ img, canvas, video, svg {
   }
 
   .main-area.home-visible .hero {
-    top: 14%;
+    top: 12vh;
   }
 
-  .home-artwork {
-    top: 32%;
-    height: 48%;
+  .main-area.profile-visible .hero {
+    top: 10vh;
+  }
+
+  .profile-artwork {
+    top: 34vh;
+    height: 46vh;
   }
 }

@@ -3,9 +3,8 @@ const interactionLabel = document.createElement('div');
 const heroSection = document.getElementById('heroSection');
 const heroTitle = document.getElementById('heroTitle');
 const heroSubtitle = document.getElementById('heroSubtitle');
+const projectStatement = document.getElementById('projectStatement');
 const projectBackgroundVideo = document.getElementById('projectBackgroundVideo');
-let projectVideoBackgroundVisible = false;
-let setCloudMotionPaused = () => {};
 interactionLabel.className = 'interaction-label';
 document.body.appendChild(interactionLabel);
 
@@ -189,18 +188,20 @@ function setHeroSection(target) {
   const showsArtwork = target === 'painting';
   const showsFluidWorld = target === 'projects' && selectedProjectTitle === 'FLUID WORLD';
   const showsMutantSea = target === 'projects' && selectedProjectTitle === 'MUTANT SEA';
+  const showsProjectStatement = target === 'projects' && !selectedProjectTitle;
   const showsProjectVideoBackground = showsFluidWorld || showsMutantSea;
-  projectVideoBackgroundVisible = showsProjectVideoBackground;
-  setCloudMotionPaused(projectVideoBackgroundVisible);
   setHeroTitle(section.title);
   if (heroSubtitle) setHeroText(heroSubtitle, section.subtitle);
   if (heroSection) heroSection.classList.toggle('hero--section', target !== 'home');
   if (mainArea) {
     mainArea.classList.toggle('home-visible', target === 'home');
+    mainArea.classList.toggle('profile-visible', target === 'about');
     mainArea.classList.toggle('artwork-visible', showsArtwork);
     mainArea.classList.toggle('fluid-world-visible', showsFluidWorld);
+    mainArea.classList.toggle('projects-visible', showsProjectStatement);
     mainArea.classList.toggle('project-video-background-visible', showsProjectVideoBackground);
   }
+  if (projectStatement) projectStatement.setAttribute('aria-hidden', String(!showsProjectStatement));
   if (projectBackgroundVideo) {
     if (showsProjectVideoBackground) {
       const videoSource = showsFluidWorld ? './video/2.mov' : './video/4.mov';
@@ -298,6 +299,7 @@ document.querySelectorAll('a.menu-item, .menu-link, .top-nav a').forEach((item) 
   item.addEventListener('click', (event) => {
     const target = item.getAttribute('data-target') || 'home';
     hideArchiveContent();
+    if (target === 'projects') selectedProjectTitle = '';
     setHeroSection(target);
     if (target) {
       event.preventDefault();
@@ -341,95 +343,6 @@ window.addEventListener('hashchange', () => {
   const target = (window.location.hash || '#home').slice(1).trim().toLowerCase();
   setHeroSection(sectionOrder.includes(target) ? target : 'home');
 });
-
-const canvas = document.getElementById('cloudCanvas');
-if (canvas) {
-  const ctx = canvas.getContext('2d');
-  let cloudAnimationFrame = null;
-  let cloudMotionPaused = false;
-
-  function resizeCanvas() {
-    const ratio = window.devicePixelRatio || 1;
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-
-    canvas.width = Math.floor(width * ratio);
-    canvas.height = Math.floor(height * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (!cloudMotionPaused) drawClouds();
-  }
-
-  function drawClouds(time = 0) {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    ctx.clearRect(0, 0, width, height);
-
-    const clouds = [
-      { x: width * 0.12, y: height * 0.18, scale: 0.9, drift: 0.0007 },
-      { x: width * 0.72, y: height * 0.24, scale: 0.7, drift: 0.0005 },
-      { x: width * 0.38, y: height * 0.33, scale: 0.6, drift: 0.0009 },
-      { x: width * 0.82, y: height * 0.12, scale: 0.5, drift: 0.0006 }
-    ];
-
-    clouds.forEach((cloud, index) => {
-      const sway = Math.sin(time * cloud.drift + index) * 16;
-      drawCloud(cloud.x + sway, cloud.y, cloud.scale);
-    });
-  }
-
-  function drawCloud(x, y, scale) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-
-    ctx.shadowBlur = 22;
-    ctx.shadowColor = 'rgba(143, 154, 166, 0.18)';
-
-    const baseColor = 'rgba(255, 255, 255, 0.96)';
-    const edgeColor = 'rgba(227, 232, 238, 0.9)';
-
-    drawBlob(-56, 0, 34, baseColor, edgeColor);
-    drawBlob(-18, -12, 38, baseColor, edgeColor);
-    drawBlob(18, -8, 30, baseColor, edgeColor);
-    drawBlob(54, 0, 28, baseColor, edgeColor);
-    drawBlob(12, 18, 24, baseColor, edgeColor);
-
-    ctx.restore();
-  }
-
-  function drawBlob(x, y, radius, fill, stroke) {
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-    ctx.fillStyle = fill;
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 2;
-    ctx.fill();
-    ctx.stroke();
-  }
-
-  function animate(time) {
-    drawClouds(time);
-    cloudAnimationFrame = requestAnimationFrame(animate);
-  }
-
-  setCloudMotionPaused = (paused) => {
-    cloudMotionPaused = paused;
-    canvas.style.display = paused ? 'none' : '';
-    if (paused) {
-      if (cloudAnimationFrame !== null) {
-        cancelAnimationFrame(cloudAnimationFrame);
-        cloudAnimationFrame = null;
-      }
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-    } else if (cloudAnimationFrame === null) {
-      cloudAnimationFrame = requestAnimationFrame(animate);
-    }
-  };
-
-  window.addEventListener('resize', resizeCanvas);
-  setCloudMotionPaused(projectVideoBackgroundVisible);
-  resizeCanvas();
-}
 
 document.addEventListener('contextmenu', (event) => {
   if (event.target.closest('.hero-media') || event.target.closest('.painting-left') || event.target.closest('img') || event.target.closest('canvas')) {
