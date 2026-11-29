@@ -93,8 +93,8 @@ img, canvas, video, svg {
   max-width: 760px;
   margin-top: 28px;
   color: #222;
-  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  font-size: 16px;
+  font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-size: clamp(30px, 2.4vw, 36px);
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 2;
@@ -1219,7 +1219,7 @@ img, canvas, video, svg {
   .main-area.projects-visible .project-statement {
     gap: 14px;
     margin-top: 24px;
-    font-size: 15px;
+    font-size: 23px;
     line-height: 1.9;
   }
 
