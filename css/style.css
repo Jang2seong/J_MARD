@@ -393,12 +393,10 @@ img, canvas, video, svg {
   display: inline-block;
   white-space: pre;
   animation: hero-text-form 620ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
-  animation-delay: calc(var(--char-index) * 28ms);
 }
 
 .hero p .text-char {
   animation-duration: 520ms;
-  animation-delay: calc(90ms + var(--char-index) * 20ms);
 }
 
 @keyframes hero-text-form {

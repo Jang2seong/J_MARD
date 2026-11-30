@@ -9,10 +9,27 @@ const enableHstsPreload = process.env.ENABLE_HSTS_PRELOAD === 'true';
 // 보안: 서버 정보 노출 비활성화
 app.disable('x-powered-by');
 
+// 프로덕션 도메인은 항상 HTTPS의 www 호스트로 통일합니다.
+app.use((req, res, next) => {
+  const host = (req.headers.host || '').split(':')[0].toLowerCase();
+  if (host !== 'jang-mard.com' && host !== 'www.jang-mard.com') {
+    return next();
+  }
+
+  const isForwardedHttps = req.headers['x-forwarded-proto'] === 'https';
+  if (!req.secure && !isForwardedHttps) {
+    return res.redirect(301, `https://www.jang-mard.com${req.originalUrl}`);
+  }
+  if (host !== 'www.jang-mard.com') {
+    return res.redirect(301, `https://www.jang-mard.com${req.originalUrl}`);
+  }
+  return next();
+});
+
 // 보안 헤더 미들웨어
 app.use((req, res, next) => {
     // Content-Security-Policy 기본값
-    let csp = "default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';";
+    let csp = "default-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;";
     if (reportUrl) {
       csp += ' report-to csp-endpoint;';
     }

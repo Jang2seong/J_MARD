@@ -1,3 +1,10 @@
+if (
+  (location.hostname === 'jang-mard.com' || location.hostname === 'www.jang-mard.com') &&
+  (location.protocol !== 'https:' || location.hostname !== 'www.jang-mard.com')
+) {
+  location.replace(`https://www.jang-mard.com${location.pathname}${location.search}${location.hash}`);
+}
+
 const archiveButtons = document.querySelectorAll('.archive-submenu-link');
 const interactionLabel = document.createElement('div');
 const heroSection = document.getElementById('heroSection');
@@ -247,7 +254,6 @@ function setHeroText(element, text) {
     const span = document.createElement('span');
     span.className = 'text-char';
     span.setAttribute('aria-hidden', 'true');
-    span.style.setProperty('--char-index', String(Math.min(index, 24)));
     span.textContent = character;
     fragment.appendChild(span);
   });
