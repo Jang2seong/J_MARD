@@ -615,50 +615,6 @@ img, canvas, video, svg {
   pointer-events: auto;
 }
 
-.hero-media.is-fluid-world {
-  top: 224px;
-  bottom: 40px;
-  padding: 0 clamp(50px, 7vw, 110px);
-  justify-content: flex-start;
-}
-
-.fluid-world-video-container {
-  display: none;
-  width: min(840px, 100%);
-  margin: 0;
-  overflow: hidden;
-  border-radius: 18px;
-  background: #000;
-  box-shadow: 0 38px 90px rgba(17, 17, 17, 0.12);
-}
-
-.hero-media.is-fluid-world .painting-container {
-  display: none;
-}
-
-.hero-media.is-fluid-world .fluid-world-video-container {
-  display: block;
-}
-
-.hero-media.is-fluid-world .hero-media-caption {
-  order: -1;
-  max-width: 840px;
-  margin: 0 0 14px;
-  color: #000;
-  font-weight: 600;
-  text-align: left;
-}
-
-.fluid-world-video {
-  display: block;
-  width: 100%;
-  max-height: min(62vh, 620px);
-  aspect-ratio: 16 / 9;
-  background: #000;
-  object-fit: contain;
-  pointer-events: auto;
-}
-
 .hero-artwork {
   display: block;
   width: min(820px, 100%);
@@ -1304,15 +1260,6 @@ img, canvas, video, svg {
     letter-spacing: clamp(3px, 1.5vw, 6px);
   }
 
-  .hero-media.is-fluid-world {
-    top: 148px;
-    right: auto;
-    bottom: calc(140px + env(safe-area-inset-bottom));
-    left: 20px;
-    width: calc(100vw - 40px);
-    padding: 0;
-  }
-
   .hero-artwork {
     width: 100%;
     max-width: 100%;
@@ -1463,16 +1410,6 @@ img, canvas, video, svg {
     line-height: 1.6;
   }
 
-  .fluid-world-video-container {
-    border-radius: 12px;
-  }
-
-  .hero-media.is-fluid-world .hero-media-caption {
-    margin-bottom: 10px;
-    font-size: 12px;
-    line-height: 1.6;
-  }
-
   .interaction-label {
     right: 12px;
     bottom: calc(132px + env(safe-area-inset-bottom));
@@ -1488,10 +1425,6 @@ img, canvas, video, svg {
 
   .hero-media {
     top: 132px;
-  }
-
-  .hero-media.is-fluid-world {
-    top: 122px;
   }
 
   .main-area.home-visible .hero {

@@ -57,12 +57,10 @@ const archiveTitle = document.getElementById('archiveTitle');
 const archiveDescription = document.getElementById('archiveDescription');
 const archiveClose = document.getElementById('archiveClose');
 const heroMedia = document.getElementById('heroMedia');
-const heroMediaCaption = document.querySelector('.hero-media-caption');
 const paintingImage = document.getElementById('paintingImage');
 const paintingCaption = document.getElementById('paintingCaption');
 const paintingPrev = document.getElementById('paintingPrev');
 const paintingNext = document.getElementById('paintingNext');
-const fluidWorldVideo = document.getElementById('fluidWorldVideo');
 const mainArea = document.querySelector('.main-area');
 const dividerLine = document.querySelector('.divider-line');
 const projectsMenu = document.querySelector('a.menu-item[data-target="projects"]');
@@ -223,12 +221,8 @@ function setHeroSection(target) {
   }
 
   if (heroMedia) {
-    heroMedia.classList.toggle('show', showsArtwork || showsFluidWorld);
-    heroMedia.classList.toggle('is-fluid-world', showsFluidWorld);
-    heroMedia.setAttribute('aria-hidden', String(!(showsArtwork || showsFluidWorld)));
-  }
-  if (fluidWorldVideo && !showsFluidWorld) {
-    fluidWorldVideo.pause();
+    heroMedia.classList.toggle('show', showsArtwork);
+    heroMedia.setAttribute('aria-hidden', String(!showsArtwork));
   }
 
   const contactCard = document.getElementById('contactCard');
@@ -236,12 +230,6 @@ function setHeroSection(target) {
   if (contactCard) {
     contactCard.classList.toggle('show', showContact);
     contactCard.setAttribute('aria-hidden', String(!showContact));
-  }
-
-  if (heroMediaCaption) {
-    heroMediaCaption.textContent = showsFluidWorld
-      ? '현실세계의 물리법칙을 변형하여 새로운 질서를 형성한다.'
-      : '';
   }
 }
 
