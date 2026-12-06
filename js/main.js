@@ -419,7 +419,9 @@ document.querySelectorAll('.project-detail-item').forEach((projectItem) => {
   });
 });
 
-archiveClose.addEventListener('click', hideArchiveContent);
+if (archiveClose) {
+  archiveClose.addEventListener('click', hideArchiveContent);
+}
 archiveOverlay.addEventListener('click', (event) => {
   if (event.target === archiveOverlay) {
     hideArchiveContent();
