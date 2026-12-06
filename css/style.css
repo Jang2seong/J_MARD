@@ -1351,6 +1351,11 @@ img, canvas, video, svg {
     text-align: center;
   }
 
+  .archive-item {
+    flex-basis: 112px;
+    min-height: 112px;
+  }
+
   .side-menu {
     scroll-snap-type: y proximity;
   }
@@ -1360,7 +1365,16 @@ img, canvas, video, svg {
   }
 
   .archive-submenu {
-    display: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    max-height: none;
+    margin-top: 4px;
+    padding: 0;
+    overflow: visible;
+    opacity: 1;
+    transform: none;
   }
 
   .menu-title {
@@ -1387,8 +1401,15 @@ img, canvas, video, svg {
   }
 
   .archive-submenu .archive-submenu-link {
-    font-size: 9px;
-    letter-spacing: 0.8px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 24px;
+    padding: 3px 0;
+    font-size: 8px;
+    letter-spacing: 0.4px;
+    white-space: normal;
+    text-align: center;
   }
 
   .side-footer {
