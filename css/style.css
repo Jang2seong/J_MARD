@@ -1004,6 +1004,44 @@ img, canvas, video, svg {
   margin-inline: auto;
 }
 
+.archive-media {
+  width: min(720px, 100%);
+  margin: 16px auto 0;
+}
+
+.archive-media img,
+.archive-media video {
+  display: block;
+  width: 100%;
+  max-height: 58vh;
+  border-radius: 12px;
+  object-fit: contain;
+  background: #111;
+}
+
+.archive-media-caption {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.project-window-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.project-window-item {
+  min-height: 72px;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
 .archive-close {
   margin-top: 24px;
   border: 1px solid rgba(17, 17, 17, 0.25);
@@ -1384,6 +1422,29 @@ img, canvas, video, svg {
     color: #fff;
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+
+  .archive-overlay {
+    right: 86px;
+    bottom: 0;
+    padding: 16px;
+  }
+
+  .archive-panel {
+    width: 100%;
+  }
+
+  .archive-panel h2 {
+    font-size: 20px;
+  }
+
+  .archive-media img,
+  .archive-media video {
+    max-height: 62svh;
+  }
+
+  .project-window-list {
+    grid-template-columns: 1fr;
   }
 
   .painting-container {

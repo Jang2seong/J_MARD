@@ -55,6 +55,7 @@ function isCaptureBlockedKey(event) {
 const archiveOverlay = document.getElementById('archiveOverlay');
 const archiveTitle = document.getElementById('archiveTitle');
 const archiveDescription = document.getElementById('archiveDescription');
+const archiveMedia = document.getElementById('archiveMedia');
 const archiveClose = document.getElementById('archiveClose');
 const heroMedia = document.getElementById('heroMedia');
 const paintingImage = document.getElementById('paintingImage');
@@ -258,8 +259,68 @@ function setHeroTitle(title) {
 function showArchiveContent(title, description) {
   archiveTitle.textContent = title;
   archiveDescription.textContent = description;
+  if (archiveMedia) archiveMedia.replaceChildren();
   archiveOverlay.classList.add('show');
   archiveOverlay.setAttribute('aria-hidden', 'false');
+}
+
+function showPaintingWindow() {
+  showArchiveContent('PAINTING', '회화 작품');
+  if (!archiveMedia) return;
+  const slide = paintingSlides[currentPaintingIndex];
+  const image = document.createElement('img');
+  image.src = `${imageBase}${slide.image}`;
+  image.alt = slide.alt;
+  const caption = document.createElement('p');
+  caption.className = 'archive-media-caption';
+  caption.textContent = slide.caption;
+  archiveMedia.append(image, caption);
+}
+
+function showMediaWindow() {
+  showArchiveContent('MEDIA ART', '미디어 아트 작품');
+  if (!archiveMedia) return;
+  const video = document.createElement('video');
+  video.src = './video/1.mp4';
+  video.controls = true;
+  video.autoplay = true;
+  video.muted = true;
+  video.playsInline = true;
+  archiveMedia.append(video);
+}
+
+function showProjectWindow(title) {
+  const isFluidWorld = title === 'FLUID WORLD';
+  const isMutantSea = title === 'MUTANT SEA';
+  showArchiveContent(title, isFluidWorld ? 'FLUID WORLD 프로젝트' : isMutantSea ? 'MUTANT SEA 프로젝트' : '프로젝트');
+  if (!archiveMedia || (!isFluidWorld && !isMutantSea)) return;
+  const video = document.createElement('video');
+  video.src = isFluidWorld ? './video/2.mov' : './video/4.mov';
+  video.controls = true;
+  video.autoplay = true;
+  video.muted = true;
+  video.playsInline = true;
+  archiveMedia.append(video);
+}
+
+function showProjectsWindow() {
+  showArchiveContent('PROJECTS', '프로젝트를 선택하세요.');
+  if (!archiveMedia) return;
+  const list = document.createElement('div');
+  list.className = 'project-window-list';
+  ['FLUID WORLD', 'MUTANT SEA'].forEach((title) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'project-window-item';
+    button.textContent = title;
+    button.addEventListener('click', () => {
+      selectedProjectTitle = title;
+      setHeroSection('projects');
+      showProjectWindow(title);
+    });
+    list.append(button);
+  });
+  archiveMedia.append(list);
 }
 
 function hideArchiveContent() {
@@ -277,6 +338,8 @@ archiveButtons.forEach((button) => {
     event.stopPropagation();
     hideArchiveContent();
     setHeroSection(target);
+    if (target === 'painting') showPaintingWindow();
+    if (target === 'media') showMediaWindow();
     if (target) {
       window.location.hash = target;
     }
@@ -295,6 +358,7 @@ document.querySelectorAll('a.menu-item, .menu-link, .top-nav a').forEach((item) 
     hideArchiveContent();
     if (target === 'projects') selectedProjectTitle = '';
     setHeroSection(target);
+    if (target === 'projects') showProjectsWindow();
     if (target) {
       event.preventDefault();
       const safeTarget = String(target).trim().toLowerCase();
@@ -313,6 +377,7 @@ document.querySelectorAll('.project-detail-item').forEach((projectItem) => {
     selectedProjectTitle = projectTitle;
     setHeroSection('projects');
     setHeroTitle(projectTitle);
+    showProjectWindow(projectTitle);
   };
 
   projectItem.addEventListener('click', selectProject);
