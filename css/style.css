@@ -1488,9 +1488,11 @@ img, canvas, video, svg {
     right: 0;
     bottom: calc(12px + env(safe-area-inset-bottom));
     left: 0;
+    z-index: 30;
     display: block;
     width: 100%;
     padding: 0 4px;
+    background: #0b0b0b;
     text-align: center;
   }
 
@@ -1517,9 +1519,10 @@ img, canvas, video, svg {
 
   .copyright {
     display: block;
-    margin-top: 4px;
-    font-size: 5px;
-    line-height: 1.4;
+    margin-top: 2px;
+    padding: 2px 2px 0;
+    font-size: 4.5px;
+    line-height: 1.25;
     word-break: keep-all;
     white-space: normal;
   }
