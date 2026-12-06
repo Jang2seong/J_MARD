@@ -1510,26 +1510,52 @@ img, canvas, video, svg {
   .archive-overlay {
     right: 86px;
     bottom: 0;
-    padding: 16px;
+    left: 0;
+    top: 0;
+    padding: 12px 12px 16px;
+    overflow-y: auto;
   }
 
   .archive-panel {
     width: 100%;
+    max-height: calc(100svh - 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .archive-panel h2 {
-    font-size: 20px;
+    margin-bottom: 6px;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .archive-panel p {
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .archive-media {
+    margin: 8px auto 0;
   }
 
   .archive-media img,
   .archive-media video {
-    max-height: 62svh;
+    max-height: 56svh;
   }
 
   .archive-media-prev,
   .archive-media-next {
     width: 34px;
     height: 34px;
+  }
+
+  .archive-media-caption {
+    margin-top: 6px;
+    margin-bottom: 0;
+    font-size: 11px;
+    line-height: 1.4;
   }
 
   .project-window-list {
