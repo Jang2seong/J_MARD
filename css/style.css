@@ -1164,9 +1164,18 @@ img, canvas, video, svg {
     right: 20px;
     left: 20px;
     width: auto;
-    max-height: none;
+    max-height: 42vh;
     height: 42vh;
     transform: none;
+    overflow: hidden;
+  }
+
+  .profile-artwork img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
   }
 
   .main-area.profile-visible .hero {
@@ -1356,12 +1365,25 @@ img, canvas, video, svg {
     min-height: 112px;
   }
 
+  .menu-item[data-target="projects"] {
+    flex-basis: 112px;
+    min-height: 112px;
+  }
+
   .side-menu {
     scroll-snap-type: y proximity;
   }
 
   .menu-project-detail {
-    display: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    max-height: none;
+    margin-top: 4px;
+    overflow: visible;
+    opacity: 1;
+    transform: none;
   }
 
   .archive-submenu {
@@ -1398,6 +1420,16 @@ img, canvas, video, svg {
     font-size: 9px;
     letter-spacing: 0.8px;
     white-space: nowrap;
+  }
+
+  .project-detail-item {
+    justify-content: center;
+    width: 100%;
+    min-height: 24px;
+    padding: 3px 0;
+    font-size: 8px;
+    letter-spacing: 0.4px;
+    white-space: normal;
   }
 
   .archive-submenu .archive-submenu-link {
