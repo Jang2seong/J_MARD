@@ -1552,3 +1552,46 @@ img, canvas, video, svg {
     height: 46vh;
   }
 }
+
+@media (max-width: 700px) {
+  .menu-item[data-target="projects"] {
+    flex: 0 0 112px !important;
+    min-height: 112px !important;
+  }
+
+  .menu-project-detail {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    width: 100% !important;
+    max-height: none !important;
+    margin-top: 4px !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .project-detail-item {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 24px !important;
+    padding: 3px 0 !important;
+    font-size: 8px !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.4px !important;
+  }
+
+  .profile-artwork {
+    overflow: hidden !important;
+  }
+
+  .profile-artwork img {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+}
