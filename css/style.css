@@ -1294,11 +1294,19 @@ img, canvas, video, svg {
   .hero h1 {
     font-size: clamp(30px, 8vw, 38px);
     letter-spacing: clamp(6px, 2.4vw, 12px);
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: keep-all;
   }
 
   .hero p {
     font-size: 13px;
     letter-spacing: 2px;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: keep-all;
   }
 
   .main-area.artwork-visible {
@@ -1526,14 +1534,23 @@ img, canvas, video, svg {
 
   .archive-panel h2 {
     margin-bottom: 6px;
-    font-size: 18px;
+    max-width: 100%;
+    font-size: 16px;
+    letter-spacing: 2px;
     line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: keep-all;
   }
 
   .archive-panel p {
+    max-width: 100%;
     margin-bottom: 6px;
     font-size: 12px;
     line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: keep-all;
   }
 
   .archive-media {
