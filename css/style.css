@@ -1673,4 +1673,48 @@ img, canvas, video, svg {
     object-fit: contain !important;
     object-position: center !important;
   }
+
+  .hero h1,
+  .hero.hero--section h1,
+  .main-area.profile-visible .hero h1,
+  .main-area.artwork-visible .hero h1,
+  .main-area.fluid-world-visible .hero h1,
+  .main-area.projects-visible .hero h1 {
+    max-width: 100%;
+    font-size: clamp(24px, 7vw, 30px);
+    line-height: 1.15;
+    letter-spacing: 3px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+  }
+
+  .hero p,
+  .archive-panel p,
+  .archive-media-caption,
+  .painting-caption {
+    max-width: 100%;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: 0.6px;
+    word-spacing: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+  }
+
+  .archive-panel h2 {
+    max-width: 100%;
+    font-size: 16px;
+    line-height: 1.25;
+    letter-spacing: 2px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+  }
+
+  .archive-media {
+    margin-top: 8px;
+  }
 }
