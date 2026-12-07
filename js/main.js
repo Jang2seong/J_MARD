@@ -63,8 +63,8 @@ const paintingCaption = document.getElementById('paintingCaption');
 const paintingPrev = document.getElementById('paintingPrev');
 const paintingNext = document.getElementById('paintingNext');
 const mainArea = document.querySelector('.main-area');
-const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-const mobileSidebar = document.getElementById('mobileSidebar');
+const menuToggle = document.getElementById('mobileMenuToggle');
+const sidebar = document.getElementById('mobileSidebar');
 const page = document.querySelector('.page');
 const dividerLine = document.querySelector('.divider-line');
 const projectsMenu = document.querySelector('a.menu-item[data-target="projects"]');
@@ -92,22 +92,25 @@ const paintingPreloadImages = paintingSlides.map((slide) => {
   return img;
 });
 
-function setMobileMenuOpen(isOpen) {
-  if (!mobileMenuToggle || !mobileSidebar || !page) return;
+function setSidebarOpen(isOpen) {
+  if (!menuToggle || !sidebar || !page) return;
   if (!isOpen) hideArchiveContent();
-  page.classList.toggle('mobile-menu-open', isOpen);
-  mobileSidebar.classList.toggle('is-open', isOpen);
-  mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
-  mobileMenuToggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+  page.classList.toggle('sidebar-open', isOpen);
+  sidebar.classList.toggle('is-open', isOpen);
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
 }
 
-if (mobileMenuToggle && mobileSidebar) {
-  mobileMenuToggle.addEventListener('click', () => {
-    setMobileMenuOpen(mobileMenuToggle.getAttribute('aria-expanded') !== 'true');
+if (menuToggle && sidebar) {
+  const mobileViewport = window.matchMedia('(max-width: 700px)');
+  setSidebarOpen(!mobileViewport.matches);
+  mobileViewport.addEventListener('change', () => setSidebarOpen(!mobileViewport.matches));
+  menuToggle.addEventListener('click', () => {
+    setSidebarOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
   });
-  mainArea?.addEventListener('click', () => setMobileMenuOpen(false));
+  mainArea?.addEventListener('click', () => setSidebarOpen(false));
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMobileMenuOpen(false);
+    if (event.key === 'Escape') setSidebarOpen(false);
   });
 }
 
