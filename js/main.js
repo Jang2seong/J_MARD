@@ -288,50 +288,6 @@ function showArchiveContent(title, description) {
   archiveOverlay.setAttribute('aria-hidden', 'false');
 }
 
-function showPaintingWindow() {
-  showArchiveContent('PAINTING', '회화 작품');
-  if (!archiveMedia) return;
-  renderPaintingWindow();
-}
-
-function renderPaintingWindow() {
-  if (!archiveMedia) return;
-  const slide = paintingSlides[currentPaintingIndex];
-  const frame = document.createElement('div');
-  frame.className = 'archive-painting-frame';
-
-  const image = document.createElement('img');
-  image.src = `${imageBase}${slide.image}`;
-  image.alt = slide.alt;
-
-  const prev = document.createElement('button');
-  prev.type = 'button';
-  prev.className = 'archive-media-prev';
-  prev.setAttribute('aria-label', 'Previous artwork');
-  prev.textContent = '‹';
-  prev.addEventListener('click', () => {
-    currentPaintingIndex = (currentPaintingIndex - 1 + paintingSlides.length) % paintingSlides.length;
-    renderPaintingWindow();
-  });
-
-  const next = document.createElement('button');
-  next.type = 'button';
-  next.className = 'archive-media-next';
-  next.setAttribute('aria-label', 'Next artwork');
-  next.textContent = '›';
-  next.addEventListener('click', () => {
-    currentPaintingIndex = (currentPaintingIndex + 1) % paintingSlides.length;
-    renderPaintingWindow();
-  });
-
-  const caption = document.createElement('p');
-  caption.className = 'archive-media-caption';
-  caption.textContent = slide.caption;
-
-  frame.append(image, prev, next);
-  archiveMedia.replaceChildren(frame, caption);
-}
-
 function showMediaWindow() {
   selectedProjectTitle = 'MUTANT SEA';
   setHeroSection('projects');
@@ -406,7 +362,6 @@ archiveButtons.forEach((button) => {
     setMobileMenuOpen(false);
     hideArchiveContent();
     setHeroSection(target);
-    if (target === 'painting') showPaintingWindow();
     if (target === 'media') showMediaWindow();
     if (target) {
       window.location.hash = target === 'media' ? 'projects' : target;

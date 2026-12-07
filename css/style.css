@@ -1071,36 +1071,6 @@ img, canvas, video, svg {
   line-height: 1.6;
 }
 
-.archive-painting-frame {
-  position: relative;
-  width: 100%;
-}
-
-.archive-media-prev,
-.archive-media-next {
-  position: absolute;
-  top: 50%;
-  width: 38px;
-  height: 38px;
-  border: 1px solid rgba(17, 17, 17, 0.14);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: #111;
-  font-size: 20px;
-  font-weight: 700;
-  transform: translateY(-50%);
-  cursor: pointer;
-  z-index: 2;
-}
-
-.archive-media-prev {
-  left: 12px;
-}
-
-.archive-media-next {
-  right: 12px;
-}
-
 .project-window-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1349,10 +1319,17 @@ img, canvas, video, svg {
     justify-content: center;
     gap: 5px;
     border: 0;
-    background: #0b0b0b;
-    color: #fff;
+    background: transparent;
+    color: #111;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    appearance: none;
+    box-shadow: none;
+    outline: none;
+  }
+
+  .mobile-menu-toggle[aria-expanded="true"] {
+    color: #fff;
   }
 
   .mobile-menu-toggle span {
@@ -1374,11 +1351,6 @@ img, canvas, video, svg {
 
   .mobile-menu-toggle[aria-expanded="true"] span:last-child {
     transform: translateY(-7px) rotate(-45deg);
-  }
-
-  .mobile-menu-toggle:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: -4px;
   }
 
   .side-logo-wrap {
@@ -1697,12 +1669,6 @@ img, canvas, video, svg {
   .archive-media img,
   .archive-media video {
     max-height: 56svh;
-  }
-
-  .archive-media-prev,
-  .archive-media-next {
-    width: 34px;
-    height: 34px;
   }
 
   .archive-media-caption {
