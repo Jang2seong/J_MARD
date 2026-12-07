@@ -155,6 +155,10 @@ img, canvas, video, svg {
   display: block;
 }
 
+.main-area.archive-window-open {
+  visibility: hidden;
+}
+
 .side-area {
   width: 15%;
   min-width: 180px;

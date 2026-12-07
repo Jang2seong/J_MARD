@@ -284,6 +284,7 @@ function setHeroTitle(title) {
 function showArchiveContent(title, description) {
   archiveOverlay.classList.remove('project-selector');
   archiveOverlay.classList.remove('project-window');
+  mainArea?.classList.add('archive-window-open');
   archiveTitle.textContent = title;
   archiveDescription.textContent = description;
   if (archiveMedia) archiveMedia.replaceChildren();
@@ -354,6 +355,7 @@ function hideArchiveContent() {
   archiveOverlay.classList.remove('show');
   archiveOverlay.classList.remove('project-selector');
   archiveOverlay.classList.remove('project-window');
+  mainArea?.classList.remove('archive-window-open');
   archiveOverlay.setAttribute('aria-hidden', 'true');
   archiveMedia?.querySelectorAll('video').forEach((video) => video.pause());
   archiveMedia?.replaceChildren();
