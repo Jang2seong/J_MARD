@@ -205,6 +205,15 @@ img, canvas, video, svg {
   stroke: none;
 }
 
+.social-links .social-brand-wordmark {
+  fill: currentColor;
+  stroke: none;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
 .menu-item a:hover,
 .archive-submenu .archive-submenu-link:hover {
   opacity: 0.85;
