@@ -94,6 +94,7 @@ const paintingPreloadImages = paintingSlides.map((slide) => {
 
 function setMobileMenuOpen(isOpen) {
   if (!mobileMenuToggle || !mobileSidebar || !page) return;
+  if (!isOpen) hideArchiveContent();
   page.classList.toggle('mobile-menu-open', isOpen);
   mobileSidebar.classList.toggle('is-open', isOpen);
   mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
@@ -346,6 +347,8 @@ function showProjectsWindow() {
 function hideArchiveContent() {
   archiveOverlay.classList.remove('show');
   archiveOverlay.setAttribute('aria-hidden', 'true');
+  archiveMedia?.querySelectorAll('video').forEach((video) => video.pause());
+  archiveMedia?.replaceChildren();
 }
 
 archiveButtons.forEach((button) => {
