@@ -308,7 +308,7 @@ function showProjectWindow(title) {
   if (!archiveMedia || (!isFluidWorld && !isMutantSea)) return;
 
   const projectVideos = isFluidWorld
-    ? [{ label: 'FLUID WORLD', src: './video/2.mov', autoplay: true }]
+    ? [{ label: '', src: './video/2.mov', autoplay: true }]
     : [
         { label: 'MEDIA ART', src: './video/1.mp4', autoplay: true },
         { label: 'MUTANT SEA', src: './video/4.mov', autoplay: false }
@@ -317,15 +317,18 @@ function showProjectWindow(title) {
   projectVideos.forEach(({ label, src, autoplay }) => {
     const section = document.createElement('section');
     section.className = 'archive-project-section';
-    const heading = document.createElement('h3');
-    heading.textContent = label;
     const video = document.createElement('video');
     video.src = src;
     video.controls = true;
     video.autoplay = autoplay;
     video.muted = true;
     video.playsInline = true;
-    section.append(heading, video);
+    if (label) {
+      const heading = document.createElement('h3');
+      heading.textContent = label;
+      section.append(heading);
+    }
+    section.append(video);
     archiveMedia.append(section);
   });
 }
