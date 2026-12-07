@@ -282,7 +282,6 @@ function setHeroTitle(title) {
 }
 
 function showArchiveContent(title, description) {
-  archiveOverlay.classList.remove('project-selector');
   archiveOverlay.classList.remove('project-window');
   mainArea?.classList.add('archive-window-open');
   archiveTitle.textContent = title;
@@ -333,30 +332,8 @@ function showProjectWindow(title) {
   });
 }
 
-function showProjectsWindow() {
-  showArchiveContent('PROJECTS', '프로젝트를 선택하세요.');
-  archiveOverlay.classList.add('project-selector');
-  if (!archiveMedia) return;
-  const list = document.createElement('div');
-  list.className = 'project-window-list';
-  ['FLUID WORLD', 'MUTANT SEA'].forEach((title) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'project-window-item';
-    button.textContent = title;
-    button.addEventListener('click', () => {
-      selectedProjectTitle = title;
-      setHeroSection('projects');
-      showProjectWindow(title);
-    });
-    list.append(button);
-  });
-  archiveMedia.append(list);
-}
-
 function hideArchiveContent() {
   archiveOverlay.classList.remove('show');
-  archiveOverlay.classList.remove('project-selector');
   archiveOverlay.classList.remove('project-window');
   mainArea?.classList.remove('archive-window-open');
   archiveOverlay.setAttribute('aria-hidden', 'true');
@@ -393,7 +370,6 @@ document.querySelectorAll('a.menu-item, .menu-link, .top-nav a').forEach((item) 
     hideArchiveContent();
     if (target === 'projects') selectedProjectTitle = '';
     setHeroSection(target);
-    if (target === 'projects') showProjectsWindow();
     if (target) {
       event.preventDefault();
       const safeTarget = String(target).trim().toLowerCase();
