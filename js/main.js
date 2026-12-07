@@ -283,6 +283,7 @@ function setHeroTitle(title) {
 
 function showArchiveContent(title, description) {
   archiveOverlay.classList.remove('project-selector');
+  archiveOverlay.classList.remove('project-window');
   archiveTitle.textContent = title;
   archiveDescription.textContent = description;
   if (archiveMedia) archiveMedia.replaceChildren();
@@ -302,6 +303,7 @@ function showProjectWindow(title) {
     title,
     isFluidWorld ? 'FLUID WORLD 프로젝트' : isMutantSea ? 'MUTANT SEA 프로젝트' : '프로젝트'
   );
+  archiveOverlay.classList.add('project-window');
   if (!archiveMedia || (!isFluidWorld && !isMutantSea)) return;
 
   const projectVideos = isFluidWorld
@@ -351,6 +353,7 @@ function showProjectsWindow() {
 function hideArchiveContent() {
   archiveOverlay.classList.remove('show');
   archiveOverlay.classList.remove('project-selector');
+  archiveOverlay.classList.remove('project-window');
   archiveOverlay.setAttribute('aria-hidden', 'true');
   archiveMedia?.querySelectorAll('video').forEach((video) => video.pause());
   archiveMedia?.replaceChildren();

@@ -1061,12 +1061,15 @@ img, canvas, video, svg {
   z-index: 40;
 }
 
-.archive-overlay.project-selector {
+.archive-overlay.project-selector,
+.archive-overlay.project-window {
   background: #fff;
 }
 
 .archive-overlay.project-selector .archive-panel h2,
-.archive-overlay.project-selector .archive-panel p {
+.archive-overlay.project-selector .archive-panel p,
+.archive-overlay.project-window .archive-panel h2,
+.archive-overlay.project-window .archive-panel p {
   position: absolute;
   width: 1px;
   height: 1px;
