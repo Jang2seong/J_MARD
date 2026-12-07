@@ -309,15 +309,9 @@ function renderPaintingWindow() {
 }
 
 function showMediaWindow() {
-  showArchiveContent('MEDIA ART', '미디어 아트 작품');
-  if (!archiveMedia) return;
-  const video = document.createElement('video');
-  video.src = './video/1.mp4';
-  video.controls = true;
-  video.autoplay = true;
-  video.muted = true;
-  video.playsInline = true;
-  archiveMedia.append(video);
+  selectedProjectTitle = 'MUTANT SEA';
+  setHeroSection('projects');
+  showProjectWindow(selectedProjectTitle);
 }
 
 function showProjectWindow(title) {
@@ -325,13 +319,31 @@ function showProjectWindow(title) {
   const isMutantSea = title === 'MUTANT SEA';
   showArchiveContent(title, isFluidWorld ? 'FLUID WORLD 프로젝트' : isMutantSea ? 'MUTANT SEA 프로젝트' : '프로젝트');
   if (!archiveMedia || (!isFluidWorld && !isMutantSea)) return;
-  const video = document.createElement('video');
-  video.src = isFluidWorld ? './video/2.mov' : './video/4.mov';
-  video.controls = true;
-  video.autoplay = true;
-  video.muted = true;
-  video.playsInline = true;
-  archiveMedia.append(video);
+
+  const projectVideoSection = document.createElement('section');
+  projectVideoSection.className = 'archive-project-section';
+  const projectVideo = document.createElement('video');
+  projectVideo.src = isFluidWorld ? './video/2.mov' : './video/4.mov';
+  projectVideo.controls = true;
+  projectVideo.autoplay = true;
+  projectVideo.muted = true;
+  projectVideo.playsInline = true;
+  projectVideoSection.append(projectVideo);
+  archiveMedia.append(projectVideoSection);
+
+  if (isMutantSea) {
+    const mediaArtSection = document.createElement('section');
+    mediaArtSection.className = 'archive-project-section archive-project-section--media-art';
+    const heading = document.createElement('h3');
+    heading.textContent = 'MEDIA ART';
+    const mediaArtVideo = document.createElement('video');
+    mediaArtVideo.src = './video/1.mp4';
+    mediaArtVideo.controls = true;
+    mediaArtVideo.muted = true;
+    mediaArtVideo.playsInline = true;
+    mediaArtSection.append(heading, mediaArtVideo);
+    archiveMedia.append(mediaArtSection);
+  }
 }
 
 function showProjectsWindow() {
@@ -372,7 +384,7 @@ archiveButtons.forEach((button) => {
     if (target === 'painting') showPaintingWindow();
     if (target === 'media') showMediaWindow();
     if (target) {
-      window.location.hash = target;
+      window.location.hash = target === 'media' ? 'projects' : target;
     }
 
     interactionLabel.textContent = `${label} 섹션으로 이동했습니다.`;
