@@ -319,15 +319,15 @@ function showProjectWindow(title) {
   const isMutantSea = title === 'MUTANT SEA';
   showArchiveContent(
     title,
-    isFluidWorld ? 'FLUID WORLD 프로젝트' : isMutantSea ? '말미잘 미디어아트 영상 2편' : '프로젝트'
+    isFluidWorld ? 'FLUID WORLD 프로젝트' : isMutantSea ? 'MUTANT SEA 프로젝트' : '프로젝트'
   );
   if (!archiveMedia || (!isFluidWorld && !isMutantSea)) return;
 
   const projectVideos = isFluidWorld
     ? [{ label: 'FLUID WORLD', src: './video/2.mov', autoplay: true }]
     : [
-        { label: '말미잘 영상 1', src: './video/1.mp4', autoplay: true },
-        { label: '말미잘 영상 2', src: './video/4.mov', autoplay: false }
+        { label: 'MEDIA ART', src: './video/1.mp4', autoplay: true },
+        { label: 'MUTANT SEA', src: './video/4.mov', autoplay: false }
       ];
 
   projectVideos.forEach(({ label, src, autoplay }) => {
