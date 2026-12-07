@@ -292,7 +292,6 @@ function showArchiveContent(title, description) {
 
 function showMediaWindow() {
   selectedProjectTitle = 'MUTANT SEA';
-  setHeroSection('projects');
   showProjectWindow(selectedProjectTitle);
 }
 
@@ -369,7 +368,7 @@ archiveButtons.forEach((button) => {
     setHeroSection(target);
     if (target === 'media') showMediaWindow();
     if (target) {
-      window.location.hash = target === 'media' ? 'projects' : target;
+      window.location.hash = target;
     }
 
     interactionLabel.textContent = `${label} 섹션으로 이동했습니다.`;
