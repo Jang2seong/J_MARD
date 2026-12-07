@@ -9,7 +9,7 @@
 
   <title>J_MARD</title>
 
-  <link rel="stylesheet" href="css/style.css?v=mutant-headlines">
+  <link rel="stylesheet" href="css/style.css?v=mobile-hamburger-sidebar">
 </head>
 
 <body>
@@ -66,8 +66,14 @@
     <!-- 경계선 -->
     <div class="divider-line"></div>
 
+    <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="메뉴 열기" aria-controls="mobileSidebar" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
     <!-- 오른쪽 검은색 사이드바 -->
-    <aside class="side-area">
+    <aside class="side-area" id="mobileSidebar">
 
       <div class="side-logo-wrap">
           <div class="side-logo">
@@ -170,6 +176,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=mutant-headlines" defer></script>
+  <script src="js/main.js?v=mobile-hamburger-sidebar" defer></script>
 </body>
 </html>
