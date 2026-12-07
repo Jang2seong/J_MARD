@@ -317,33 +317,33 @@ function showMediaWindow() {
 function showProjectWindow(title) {
   const isFluidWorld = title === 'FLUID WORLD';
   const isMutantSea = title === 'MUTANT SEA';
-  showArchiveContent(title, isFluidWorld ? 'FLUID WORLD 프로젝트' : isMutantSea ? 'MUTANT SEA 프로젝트' : '프로젝트');
+  showArchiveContent(
+    title,
+    isFluidWorld ? 'FLUID WORLD 프로젝트' : isMutantSea ? '말미잘 미디어아트 영상 2편' : '프로젝트'
+  );
   if (!archiveMedia || (!isFluidWorld && !isMutantSea)) return;
 
-  const projectVideoSection = document.createElement('section');
-  projectVideoSection.className = 'archive-project-section';
-  const projectVideo = document.createElement('video');
-  projectVideo.src = isFluidWorld ? './video/2.mov' : './video/4.mov';
-  projectVideo.controls = true;
-  projectVideo.autoplay = true;
-  projectVideo.muted = true;
-  projectVideo.playsInline = true;
-  projectVideoSection.append(projectVideo);
-  archiveMedia.append(projectVideoSection);
+  const projectVideos = isFluidWorld
+    ? [{ label: 'FLUID WORLD', src: './video/2.mov', autoplay: true }]
+    : [
+        { label: '말미잘 영상 1', src: './video/1.mp4', autoplay: true },
+        { label: '말미잘 영상 2', src: './video/4.mov', autoplay: false }
+      ];
 
-  if (isMutantSea) {
-    const mediaArtSection = document.createElement('section');
-    mediaArtSection.className = 'archive-project-section archive-project-section--media-art';
+  projectVideos.forEach(({ label, src, autoplay }) => {
+    const section = document.createElement('section');
+    section.className = 'archive-project-section';
     const heading = document.createElement('h3');
-    heading.textContent = 'MEDIA ART';
-    const mediaArtVideo = document.createElement('video');
-    mediaArtVideo.src = './video/1.mp4';
-    mediaArtVideo.controls = true;
-    mediaArtVideo.muted = true;
-    mediaArtVideo.playsInline = true;
-    mediaArtSection.append(heading, mediaArtVideo);
-    archiveMedia.append(mediaArtSection);
-  }
+    heading.textContent = label;
+    const video = document.createElement('video');
+    video.src = src;
+    video.controls = true;
+    video.autoplay = autoplay;
+    video.muted = true;
+    video.playsInline = true;
+    section.append(heading, video);
+    archiveMedia.append(section);
+  });
 }
 
 function showProjectsWindow() {
