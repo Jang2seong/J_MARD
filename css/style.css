@@ -184,6 +184,27 @@ img, canvas, video, svg {
   text-decoration: none;
 }
 
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: #fff;
+}
+
+.social-links svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.social-links .social-icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
 .menu-item a:hover,
 .archive-submenu .archive-submenu-link:hover {
   opacity: 0.85;
@@ -1410,7 +1431,7 @@ img, canvas, video, svg {
 
   .side-menu {
     scroll-snap-type: y proximity;
-    padding-bottom: 96px;
+    padding-bottom: 120px;
   }
 
   .menu-project-detail {
@@ -1513,8 +1534,13 @@ img, canvas, video, svg {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 18px;
+    min-height: 28px;
     white-space: nowrap;
+  }
+
+  .social-links svg {
+    width: 20px;
+    height: 20px;
   }
 
   .copyright {
