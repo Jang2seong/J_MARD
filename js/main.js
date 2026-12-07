@@ -282,6 +282,7 @@ function setHeroTitle(title) {
 }
 
 function showArchiveContent(title, description) {
+  archiveOverlay.classList.remove('project-selector');
   archiveTitle.textContent = title;
   archiveDescription.textContent = description;
   if (archiveMedia) archiveMedia.replaceChildren();
@@ -329,6 +330,7 @@ function showProjectWindow(title) {
 
 function showProjectsWindow() {
   showArchiveContent('PROJECTS', '프로젝트를 선택하세요.');
+  archiveOverlay.classList.add('project-selector');
   if (!archiveMedia) return;
   const list = document.createElement('div');
   list.className = 'project-window-list';
@@ -349,6 +351,7 @@ function showProjectsWindow() {
 
 function hideArchiveContent() {
   archiveOverlay.classList.remove('show');
+  archiveOverlay.classList.remove('project-selector');
   archiveOverlay.setAttribute('aria-hidden', 'true');
   archiveMedia?.querySelectorAll('video').forEach((video) => video.pause());
   archiveMedia?.replaceChildren();
