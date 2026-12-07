@@ -105,9 +105,6 @@ if (mobileMenuToggle && mobileSidebar) {
     setMobileMenuOpen(mobileMenuToggle.getAttribute('aria-expanded') !== 'true');
   });
   mainArea?.addEventListener('click', () => setMobileMenuOpen(false));
-  mobileSidebar.addEventListener('click', (event) => {
-    if (event.target.closest('a, button')) setMobileMenuOpen(false);
-  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setMobileMenuOpen(false);
   });
@@ -359,7 +356,6 @@ archiveButtons.forEach((button) => {
 
     event.preventDefault();
     event.stopPropagation();
-    setMobileMenuOpen(false);
     hideArchiveContent();
     setHeroSection(target);
     if (target === 'media') showMediaWindow();
@@ -396,7 +392,6 @@ document.querySelectorAll('.project-detail-item').forEach((projectItem) => {
   const selectProject = (event) => {
     event.preventDefault();
     event.stopPropagation();
-    setMobileMenuOpen(false);
     const projectTitle = projectItem.dataset.projectTitle || '';
     selectedProjectTitle = projectTitle;
     setHeroSection('projects');
