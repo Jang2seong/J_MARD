@@ -1587,16 +1587,24 @@ img, canvas, video, svg {
     bottom: 0;
     left: 0;
     top: 0;
+    display: block;
     padding: 12px 12px 16px;
+    overflow-x: hidden;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
   }
 
   .archive-panel {
     width: 100%;
-    max-height: calc(100svh - 28px);
+    min-height: calc(100svh - 28px);
+    max-height: none;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
+    margin: 0 auto;
+    padding-bottom: 24px;
   }
 
   .archive-panel h2 {
