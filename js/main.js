@@ -72,13 +72,13 @@ const imageBase = './images/';
 const paintingSlides = [
   {
     image: 'cloud.png',
-    alt: '뭉게구름 회화 작품',
-    caption: '뭉게구름 116.8x60.2 50P 캔버스에 아크릴'
+    alt: 'Cumulus painting',
+    caption: 'Cumulus 116.8x60.2 50P acrylic on canvas'
   },
   {
     image: 'blossom.png',
-    alt: '블로섬 회화 작품',
-    caption: '블로섬 90x60 40P 캔버스에 아크릴'
+    alt: 'Blossom painting',
+    caption: 'Blossom 90x60 40P acrylic on canvas'
   },
   {
     image: 'sea weve.png',
