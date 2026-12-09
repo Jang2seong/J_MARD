@@ -72,8 +72,8 @@ const imageBase = './images/';
 const paintingSlides = [
   {
     image: 'cloud.png',
-    alt: 'Cumulus painting',
-    caption: 'Cumulus 116.8x60.2 50P acrylic on canvas'
+    alt: 'Cumulus Cloud painting',
+    caption: 'Cumulus Cloud 116.8x60.2 50P acrylic on canvas'
   },
   {
     image: 'blossom.png',
