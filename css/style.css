@@ -151,12 +151,8 @@ img, canvas, video, svg {
   pointer-events: none;
 }
 
-.main-area.fluid-world-project-visible {
-  overflow: hidden;
-}
-
 .main-area.fluid-world-project-visible .project-background-video {
-  transform: translateY(-10%) scale(1.15);
+  transform: translateY(-10vh) scale(1.15);
 }
 
 .main-area.project-video-background-visible .project-background-video {
@@ -653,8 +649,10 @@ img, canvas, video, svg {
   margin-top: 10px;
 }
 
-.main-area.fluid-world-visible {
-  min-height: 100vh;
+.main-area.fluid-world-visible,
+.main-area.project-video-background-visible {
+  min-height: 220vh;
+  min-height: 220svh;
 }
 
 .main-area.fluid-world-visible .hero {
