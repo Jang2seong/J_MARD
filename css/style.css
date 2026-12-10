@@ -90,9 +90,13 @@ img, canvas, video, svg {
 
 .project-artwork {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  left: 0;
   z-index: 0;
   display: none;
+  height: 100vh;
+  height: 100svh;
   overflow: hidden;
   background: #eeeae6;
 }
