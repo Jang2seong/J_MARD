@@ -235,7 +235,7 @@ function setHeroSection(target) {
   if (projectStatement) projectStatement.setAttribute('aria-hidden', String(!showsProjectStatement));
   if (projectBackgroundVideo) {
     if (showsProjectVideoBackground) {
-      const videoSource = showsFluidWorld ? './video/2.mov' : './video/4.mov';
+      const videoSource = showsFluidWorld ? './video/2.mov' : './video/4-mobile.mp4';
       if (!projectBackgroundVideo.src.endsWith(videoSource)) {
         projectBackgroundVideo.src = videoSource;
         projectBackgroundVideo.load();
@@ -321,7 +321,7 @@ function showProjectWindow(title) {
 
   const projectVideos = isFluidWorld
     ? [{ label: '', src: './video/2.mov', autoplay: true }]
-    : [{ label: '心海', src: './video/4.mov', autoplay: false }];
+    : [{ label: '心海', src: './video/4-mobile.mp4', autoplay: false }];
 
   projectVideos.forEach(({ label, src, autoplay }) => {
     const section = document.createElement('section');
@@ -332,6 +332,9 @@ function showProjectWindow(title) {
     video.autoplay = autoplay;
     video.muted = true;
     video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    video.preload = 'auto';
     if (label) {
       const heading = document.createElement('h3');
       heading.textContent = label;
@@ -339,6 +342,7 @@ function showProjectWindow(title) {
     }
     section.append(video);
     archiveMedia.append(section);
+    video.load();
   });
 }
 
