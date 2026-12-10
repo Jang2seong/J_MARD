@@ -234,13 +234,24 @@ function setHeroSection(target) {
   }
   if (projectStatement) projectStatement.setAttribute('aria-hidden', String(!showsProjectStatement));
   if (projectBackgroundVideo) {
+    projectBackgroundVideo.muted = true;
+    projectBackgroundVideo.loop = true;
+    projectBackgroundVideo.playsInline = true;
+    projectBackgroundVideo.setAttribute('playsinline', '');
+    projectBackgroundVideo.setAttribute('webkit-playsinline', '');
     if (showsProjectVideoBackground) {
       const videoSource = showsFluidWorld ? './video/2-mobile.mp4' : './video/4-mobile.mp4';
-      if (!projectBackgroundVideo.src.endsWith(videoSource)) {
+      if (!projectBackgroundVideo.currentSrc.endsWith(videoSource)) {
         projectBackgroundVideo.src = videoSource;
         projectBackgroundVideo.load();
       }
-      projectBackgroundVideo.play().catch((error) => console.error('Unable to play the project background video.', error));
+      if (!archiveOverlay.classList.contains('show')) {
+        projectBackgroundVideo.play().catch((error) => {
+          if (error.name !== 'AbortError') {
+            console.error('Unable to play the project background video.', error);
+          }
+        });
+      }
     } else {
       projectBackgroundVideo.pause();
     }
@@ -353,6 +364,25 @@ function hideArchiveContent() {
   archiveOverlay.setAttribute('aria-hidden', 'true');
   archiveMedia?.querySelectorAll('video').forEach((video) => video.pause());
   archiveMedia?.replaceChildren();
+  if (window.location.hash === '#projects' && selectedProjectTitle) {
+    const source = selectedProjectTitle === 'FLUID WORLD'
+      ? './video/2-mobile.mp4'
+      : './video/4-mobile.mp4';
+    if (projectBackgroundVideo) {
+      projectBackgroundVideo.muted = true;
+      projectBackgroundVideo.loop = true;
+      projectBackgroundVideo.playsInline = true;
+      if (!projectBackgroundVideo.currentSrc.endsWith(source)) {
+        projectBackgroundVideo.src = source;
+        projectBackgroundVideo.load();
+      }
+      projectBackgroundVideo.play().catch((error) => {
+        if (error.name !== 'AbortError') {
+          console.error('Unable to resume the project background video.', error);
+        }
+      });
+    }
+  }
 }
 
 archiveButtons.forEach((button) => {
