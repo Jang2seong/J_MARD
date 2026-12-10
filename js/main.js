@@ -116,6 +116,7 @@ const sectionOrder = ['home', 'archive', 'painting', 'media', 'about', 'projects
 let currentPaintingIndex = 0;
 let selectedProjectTitle = '';
 let scrollTimeout = null;
+let projectTouchStartY = null;
 
 function updatePaintingSlide(index, animate = true) {
   if (!paintingSlides.length || !paintingImage) return;
@@ -154,11 +155,7 @@ function scrollToSection(target) {
   window.location.hash = target;
 }
 
-function handleDividerWheel(event) {
-  if (!dividerLine) return;
-  event.preventDefault();
-
-  const delta = event.deltaY;
+function navigateByScroll(delta) {
   if (Math.abs(delta) < 10) return;
   if (scrollTimeout) return;
 
@@ -175,8 +172,35 @@ function handleDividerWheel(event) {
   scrollTimeout = setTimeout(() => { scrollTimeout = null; }, 600);
 }
 
+function handleDividerWheel(event) {
+  if (!dividerLine) return;
+  event.preventDefault();
+  navigateByScroll(event.deltaY);
+}
+
 if (dividerLine) {
   dividerLine.addEventListener('wheel', handleDividerWheel, { passive: false });
+}
+
+if (mainArea) {
+  mainArea.addEventListener('wheel', (event) => {
+    if (selectedProjectTitle) handleDividerWheel(event);
+  }, { passive: false });
+  mainArea.addEventListener('touchstart', (event) => {
+    projectTouchStartY = selectedProjectTitle && event.touches.length === 1
+      ? event.touches[0].clientY
+      : null;
+  }, { passive: true });
+  mainArea.addEventListener('touchend', (event) => {
+    if (projectTouchStartY === null) return;
+    const touch = event.changedTouches[0];
+    const delta = touch ? projectTouchStartY - touch.clientY : 0;
+    projectTouchStartY = null;
+    if (selectedProjectTitle) navigateByScroll(delta);
+  }, { passive: true });
+  mainArea.addEventListener('touchcancel', () => {
+    projectTouchStartY = null;
+  }, { passive: true });
 }
 
 function setHeroSection(target) {
@@ -223,6 +247,7 @@ function setHeroSection(target) {
     mainArea.classList.toggle('profile-visible', target === 'about');
     mainArea.classList.toggle('artwork-visible', showsArtwork);
     mainArea.classList.toggle('fluid-world-visible', showsFluidWorld);
+    mainArea.classList.toggle('fluid-world-project-visible', showsFluidWorld);
     mainArea.classList.toggle('projects-visible', showsProjectStatement);
     mainArea.classList.toggle('project-video-background-visible', showsProjectVideoBackground);
   }
@@ -291,6 +316,7 @@ archiveButtons.forEach((button) => {
 
     event.preventDefault();
     event.stopPropagation();
+    selectedProjectTitle = '';
     setHeroSection(target);
     if (target) {
       window.location.hash = target;
@@ -307,7 +333,7 @@ archiveButtons.forEach((button) => {
 document.querySelectorAll('a.menu-item, .menu-link, .top-nav a').forEach((item) => {
   item.addEventListener('click', (event) => {
     const target = item.getAttribute('data-target') || 'home';
-    if (target === 'projects') selectedProjectTitle = '';
+    selectedProjectTitle = '';
     setHeroSection(target);
     if (target) {
       event.preventDefault();
@@ -327,6 +353,7 @@ document.querySelectorAll('.project-detail-item').forEach((projectItem) => {
     selectedProjectTitle = projectTitle;
     setHeroSection('projects');
     setHeroTitle(projectTitle === 'MUTANT SEA' ? '心海' : projectTitle);
+    window.location.hash = 'projects';
   };
 
   projectItem.addEventListener('click', selectProject);

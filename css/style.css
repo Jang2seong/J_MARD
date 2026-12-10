@@ -151,6 +151,14 @@ img, canvas, video, svg {
   pointer-events: none;
 }
 
+.main-area.fluid-world-project-visible {
+  overflow: hidden;
+}
+
+.main-area.fluid-world-project-visible .project-background-video {
+  transform: translateY(-10%) scale(1.15);
+}
+
 .main-area.project-video-background-visible .project-background-video {
   display: block;
 }
