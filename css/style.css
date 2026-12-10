@@ -57,13 +57,14 @@ img, canvas, video, svg {
   min-height: 220vh;
   min-height: 220svh;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
-    url("../images/2.PNG") center / contain no-repeat;
+    linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0) 72%),
+    url("../images/2.PNG") center top / cover no-repeat;
 }
 
 .main-area.home-visible .hero {
   top: 38vh;
   left: clamp(64px, 7vw, 112px);
+  color: #111;
 }
 
 .main-area.home-visible .hero h1 {
@@ -71,9 +72,97 @@ img, canvas, video, svg {
   letter-spacing: clamp(6px, 0.45vw, 8px);
 }
 
+.main-area.home-visible .top-header,
+.main-area.home-visible .small-logo,
+.main-area.home-visible .small-logo:visited {
+  color: #111;
+}
+
+.main-area.home-visible .scroll {
+  color: #111;
+}
+
 .main-area.projects-visible {
-  min-height: 100vh;
+  min-height: calc(200vh + 8px);
+  min-height: calc(200svh + 8px);
   background: #fff;
+}
+
+.project-artwork {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  overflow: hidden;
+  background: #eeeae6;
+}
+
+.main-area.projects-visible .project-artwork {
+  display: block;
+}
+
+.project-artwork::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.84) 38%, rgba(255, 255, 255, 0.1) 72%);
+}
+
+.project-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.project-second-artwork {
+  position: absolute;
+  top: calc(100vh + 8px);
+  top: calc(100svh + 8px);
+  right: 0;
+  left: 0;
+  display: none;
+  height: calc(100vh - 8px);
+  height: calc(100svh - 8px);
+  overflow: hidden;
+  background: #0b1d2a;
+}
+
+.project-second-artwork::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.84) 38%, rgba(255, 255, 255, 0.1) 72%);
+}
+
+.main-area.projects-visible .project-second-artwork {
+  display: block;
+}
+
+.project-second-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.project-second-statement {
+  position: absolute;
+  top: clamp(56px, 10vh, 120px);
+  right: clamp(40px, 7vw, 112px);
+  left: clamp(40px, 7vw, 112px);
+  z-index: 1;
+  max-width: 760px;
+  margin: 0;
+  color: #111;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 2;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9);
 }
 
 .main-area.projects-visible .hero {
@@ -137,6 +226,38 @@ img, canvas, video, svg {
   aspect-ratio: 1;
   object-fit: contain;
   filter: grayscale(100%);
+}
+
+.contact-artwork {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  overflow: hidden;
+  background: #d8e3ea;
+}
+
+.main-area.contact-visible .contact-artwork {
+  display: block;
+}
+
+.contact-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.main-area.contact-visible .hero {
+  color: #111;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.85);
+}
+
+.main-area.contact-visible .top-header,
+.main-area.contact-visible .small-logo,
+.main-area.contact-visible .small-logo:visited {
+  color: #111;
 }
 
 .project-background-video {
@@ -257,6 +378,43 @@ img, canvas, video, svg {
 .social-links a:hover,
 .social-links a:focus-visible {
   color: #fff;
+}
+
+.social-links a {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.social-links a:first-child {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  color: #fff;
+}
+
+.social-links a:nth-child(2) {
+  background: #1769ff;
+  color: #fff;
+}
+
+.social-links a:nth-child(3) {
+  background: #ea4335;
+  color: #fff;
+}
+
+.social-links a:nth-child(4) {
+  background: #d7263d;
+  color: #fff;
+}
+
+.social-links a:first-child svg,
+.social-links a:nth-child(2) svg,
+.social-links a:nth-child(3) svg,
+.social-links a:nth-child(4) svg {
+  width: 16px;
+  height: 16px;
 }
 
 .social-links svg {
@@ -688,7 +846,7 @@ img, canvas, video, svg {
 }
 
 .scroll-arrow {
-  font-size: 20px;
+  font-size: 12px;
   line-height: 1;
 }
 
@@ -1187,6 +1345,17 @@ img, canvas, video, svg {
     padding-bottom: calc(330px + env(safe-area-inset-bottom));
   }
 
+  .main-area.contact-visible .hero {
+    top: 14vh;
+    left: 20px;
+    right: 20px;
+    transform: none;
+  }
+
+  .contact-artwork img {
+    object-position: 54% center;
+  }
+
   .main-area.profile-visible .hero h1 {
     font-size: clamp(30px, 8vw, 38px);
     letter-spacing: clamp(6px, 2.4vw, 12px);
@@ -1205,7 +1374,7 @@ img, canvas, video, svg {
   }
 
   .main-area.projects-visible {
-    min-height: max(100svh, 760px);
+    min-height: max(calc(200svh + 8px), 1528px);
   }
 
   .main-area.projects-visible .hero {
@@ -1213,6 +1382,26 @@ img, canvas, video, svg {
     right: 20px;
     left: 20px;
     max-width: none;
+  }
+
+  .project-artwork img {
+    object-position: 58% center;
+  }
+
+  .project-artwork::after {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.82) 48%, rgba(255, 255, 255, 0.18) 100%);
+  }
+
+  .project-second-artwork::after {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.82) 48%, rgba(255, 255, 255, 0.18) 100%);
+  }
+
+  .project-second-statement {
+    top: 48px;
+    right: 20px;
+    left: 20px;
+    font-size: 20px;
+    line-height: 1.9;
   }
 
   .main-area.projects-visible .hero h1 {

@@ -222,6 +222,7 @@ function setHeroSection(target) {
     mainArea.classList.toggle('home-visible', target === 'home');
     mainArea.classList.toggle('profile-visible', target === 'about');
     mainArea.classList.toggle('artwork-visible', showsArtwork);
+    mainArea.classList.toggle('contact-visible', target === 'contact');
     mainArea.classList.toggle('fluid-world-visible', showsFluidWorld);
     mainArea.classList.toggle('fluid-world-project-visible', showsFluidWorld);
     mainArea.classList.toggle('projects-visible', showsProjectStatement);
