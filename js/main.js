@@ -73,17 +73,17 @@ const paintingSlides = [
   {
     image: 'cloud.png',
     alt: '뭉게구름 회화 작품',
-    caption: '뭉게구름 116.8x60.2 50P acrylic on canvas'
+    caption: '뭉게구름'
   },
   {
     image: 'blossom.png',
     alt: 'Blossom painting',
-    caption: 'Blossom 90x60 40P acrylic on canvas'
+    caption: 'Blossom'
   },
   {
     image: 'sea weve.png',
     alt: 'Sea Wave painting',
-    caption: 'Sea Wave 116.8x60.2 50P acrylic on canvas'
+    caption: 'Sea Wave'
   }
 ];
 const paintingPreloadImages = paintingSlides.map((slide) => {
