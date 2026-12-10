@@ -284,6 +284,7 @@ function setHeroTitle(title) {
 function showArchiveContent(title, description) {
   archiveOverlay.classList.remove('project-window');
   mainArea?.classList.add('archive-window-open');
+  projectBackgroundVideo?.pause();
   archiveTitle.textContent = title;
   archiveDescription.textContent = description;
   if (archiveMedia) archiveMedia.replaceChildren();
