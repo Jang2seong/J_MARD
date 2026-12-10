@@ -58,7 +58,7 @@ img, canvas, video, svg {
   min-height: 220svh;
   background:
     linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)),
-    url("../images/2.PNG") center / cover no-repeat;
+    url("../images/2.PNG") center / contain no-repeat;
 }
 
 .main-area.home-visible .hero {
