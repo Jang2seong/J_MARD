@@ -72,8 +72,8 @@ const imageBase = './images/';
 const paintingSlides = [
   {
     image: 'cloud.png',
-    alt: 'Cumulus Cloud painting',
-    caption: 'Cumulus Cloud 116.8x60.2 50P acrylic on canvas'
+    alt: '뭉게구름 회화 작품',
+    caption: '뭉게구름 116.8x60.2 50P acrylic on canvas'
   },
   {
     image: 'blossom.png',
@@ -82,8 +82,8 @@ const paintingSlides = [
   },
   {
     image: 'sea weve.png',
-    alt: '바다 물결 회화 작품',
-    caption: 'Sea Wave 116.8x60.2 50P 캔버스에 아크릴'
+    alt: 'Sea Wave painting',
+    caption: 'Sea Wave 116.8x60.2 50P acrylic on canvas'
   }
 ];
 const paintingPreloadImages = paintingSlides.map((slide) => {
@@ -292,26 +292,35 @@ function showArchiveContent(title, description) {
 }
 
 function showMediaWindow() {
-  selectedProjectTitle = 'MUTANT SEA';
-  showProjectWindow(selectedProjectTitle);
+  showArchiveContent('MEDIA ART', '미디어 아트 아카이브');
+  archiveOverlay.classList.add('project-window');
+  if (!archiveMedia) return;
+
+  const section = document.createElement('section');
+  section.className = 'archive-project-section';
+  const video = document.createElement('video');
+  video.src = './video/1.mp4';
+  video.controls = true;
+  video.autoplay = true;
+  video.muted = true;
+  video.playsInline = true;
+  section.append(video);
+  archiveMedia.append(section);
 }
 
 function showProjectWindow(title) {
   const isFluidWorld = title === 'FLUID WORLD';
   const isMutantSea = title === 'MUTANT SEA';
   showArchiveContent(
-    title,
-    isFluidWorld ? 'FLUID WORLD 프로젝트' : isMutantSea ? 'MUTANT SEA 프로젝트' : '프로젝트'
+    isMutantSea ? '心海' : title,
+    isFluidWorld ? 'FLUID WORLD 프로젝트' : isMutantSea ? '心海' : '프로젝트'
   );
   archiveOverlay.classList.add('project-window');
   if (!archiveMedia || (!isFluidWorld && !isMutantSea)) return;
 
   const projectVideos = isFluidWorld
     ? [{ label: '', src: './video/2.mov', autoplay: true }]
-    : [
-        { label: 'MEDIA ART', src: './video/1.mp4', autoplay: true },
-        { label: 'MUTANT SEA', src: './video/4.mov', autoplay: false }
-      ];
+    : [{ label: '心海', src: './video/4.mov', autoplay: false }];
 
   projectVideos.forEach(({ label, src, autoplay }) => {
     const section = document.createElement('section');
@@ -387,7 +396,7 @@ document.querySelectorAll('.project-detail-item').forEach((projectItem) => {
     const projectTitle = projectItem.dataset.projectTitle || '';
     selectedProjectTitle = projectTitle;
     setHeroSection('projects');
-    setHeroTitle(projectTitle);
+    setHeroTitle(projectTitle === 'MUTANT SEA' ? '心海' : projectTitle);
     showProjectWindow(projectTitle);
   };
 
