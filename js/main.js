@@ -235,7 +235,7 @@ function setHeroSection(target) {
   if (projectStatement) projectStatement.setAttribute('aria-hidden', String(!showsProjectStatement));
   if (projectBackgroundVideo) {
     if (showsProjectVideoBackground) {
-      const videoSource = showsFluidWorld ? './video/2.mov' : './video/4-mobile.mp4';
+      const videoSource = showsFluidWorld ? './video/2-mobile.mp4' : './video/4-mobile.mp4';
       if (!projectBackgroundVideo.src.endsWith(videoSource)) {
         projectBackgroundVideo.src = videoSource;
         projectBackgroundVideo.load();
@@ -320,7 +320,7 @@ function showProjectWindow(title) {
   if (!archiveMedia || (!isFluidWorld && !isMutantSea)) return;
 
   const projectVideos = isFluidWorld
-    ? [{ label: '', src: './video/2.mov', autoplay: true }]
+    ? [{ label: '', src: './video/2-mobile.mp4', autoplay: true }]
     : [{ label: '心海', src: './video/4-mobile.mp4', autoplay: false }];
 
   projectVideos.forEach(({ label, src, autoplay }) => {
