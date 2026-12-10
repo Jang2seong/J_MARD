@@ -155,10 +155,6 @@ img, canvas, video, svg {
   display: block;
 }
 
-.main-area.archive-window-open {
-  visibility: hidden;
-}
-
 .side-area {
   width: 15%;
   min-width: 180px;
@@ -1051,126 +1047,6 @@ img, canvas, video, svg {
   transform: translateY(0);
 }
 
-.archive-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.96);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
-  z-index: 40;
-}
-
-.archive-overlay.project-window {
-  background: #fff;
-}
-
-.archive-overlay.project-window .archive-panel h2,
-.archive-overlay.project-window .archive-panel p {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.archive-overlay.show {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.archive-overlay.show .archive-panel {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.archive-panel {
-  width: min(760px, 100%);
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  text-align: center;
-  color: #111;
-  transform: translateY(8px);
-  transition: transform 0.35s ease, opacity 0.35s ease;
-  opacity: 0;
-}
-
-.archive-panel h2 {
-  font-size: 26px;
-  letter-spacing: 5px;
-  margin-bottom: 14px;
-  text-transform: uppercase;
-  line-height: 1.2;
-}
-
-.archive-panel p {
-  font-size: 14px;
-  line-height: 1.8;
-  letter-spacing: 1px;
-  margin-bottom: 12px;
-  max-width: 560px;
-  margin-inline: auto;
-}
-
-.archive-media {
-  width: min(720px, 100%);
-  margin: 16px auto 0;
-}
-
-.archive-media img,
-.archive-media video {
-  display: block;
-  width: 100%;
-  max-height: 58vh;
-  border-radius: 12px;
-  object-fit: contain;
-  background: #111;
-}
-
-.archive-project-section + .archive-project-section {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(17, 17, 17, 0.16);
-}
-
-.archive-project-section h3 {
-  margin-bottom: 8px;
-  font-size: 13px;
-  letter-spacing: 1.5px;
-}
-
-.archive-media-caption {
-  margin-top: 10px;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.archive-close {
-  margin-top: 24px;
-  border: 1px solid rgba(17, 17, 17, 0.25);
-  background: transparent;
-  color: #111;
-  padding: 10px 18px;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.archive-close:hover,
-.archive-close:focus-visible {
-  background-color: rgba(17, 17, 17, 0.06);
-  transform: translateY(-1px);
-}
-
 .side-footer {
   font-size: 8px;
   color: #ddd;
@@ -1238,10 +1114,6 @@ img, canvas, video, svg {
     padding-left: 20px;
   }
 
-  .page.sidebar-open ~ .archive-overlay {
-    right: max(200px, 22vw);
-  }
-
   .divider-line {
     right: calc(max(200px, 22vw) - 5px);
   }
@@ -1276,10 +1148,6 @@ img, canvas, video, svg {
 
   .page.sidebar-open .main-area {
     width: calc(100% - 86px);
-  }
-
-  .page.sidebar-open ~ .archive-overlay {
-    right: 86px;
   }
 
   .profile-artwork {
@@ -1645,68 +1513,6 @@ img, canvas, video, svg {
     text-underline-offset: 4px;
   }
 
-  .archive-overlay {
-    right: 86px;
-    bottom: 0;
-    left: 0;
-    top: 0;
-    display: block;
-    padding: 12px 12px 16px;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-  }
-
-  .archive-panel {
-    width: 100%;
-    min-height: calc(100svh - 28px);
-    max-height: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    margin: 0 auto;
-    padding-bottom: 24px;
-  }
-
-  .archive-panel h2 {
-    margin-bottom: 6px;
-    max-width: 100%;
-    font-size: 16px;
-    letter-spacing: 2px;
-    line-height: 1.2;
-    white-space: normal;
-    overflow-wrap: break-word;
-    word-break: keep-all;
-  }
-
-  .archive-panel p {
-    max-width: 100%;
-    margin-bottom: 6px;
-    font-size: 12px;
-    line-height: 1.5;
-    white-space: normal;
-    overflow-wrap: break-word;
-    word-break: keep-all;
-  }
-
-  .archive-media {
-    margin: 8px auto 0;
-  }
-
-  .archive-media img,
-  .archive-media video {
-    max-height: 56svh;
-  }
-
-  .archive-media-caption {
-    margin-top: 6px;
-    margin-bottom: 0;
-    font-size: 11px;
-    line-height: 1.4;
-  }
-
   .painting-container {
     padding-top: 8px;
   }
@@ -1818,8 +1624,6 @@ img, canvas, video, svg {
   }
 
   .hero p,
-  .archive-panel p,
-  .archive-media-caption,
   .painting-caption {
     max-width: 100%;
     margin-top: 8px;
@@ -1832,17 +1636,4 @@ img, canvas, video, svg {
     word-break: keep-all;
   }
 
-  .archive-panel h2 {
-    max-width: 100%;
-    font-size: 16px;
-    line-height: 1.25;
-    letter-spacing: 2px;
-    white-space: normal;
-    overflow-wrap: break-word;
-    word-break: keep-all;
-  }
-
-  .archive-media {
-    margin-top: 8px;
-  }
 }

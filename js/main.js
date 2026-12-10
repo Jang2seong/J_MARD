@@ -52,11 +52,6 @@ function isCaptureBlockedKey(event) {
   return false;
 }
 
-const archiveOverlay = document.getElementById('archiveOverlay');
-const archiveTitle = document.getElementById('archiveTitle');
-const archiveDescription = document.getElementById('archiveDescription');
-const archiveMedia = document.getElementById('archiveMedia');
-const archiveClose = document.getElementById('archiveClose');
 const heroMedia = document.getElementById('heroMedia');
 const paintingImage = document.getElementById('paintingImage');
 const paintingCaption = document.getElementById('paintingCaption');
@@ -94,7 +89,6 @@ const paintingPreloadImages = paintingSlides.map((slide) => {
 
 function setSidebarOpen(isOpen) {
   if (!menuToggle || !sidebar || !page) return;
-  if (!isOpen) hideArchiveContent();
   page.classList.toggle('sidebar-open', isOpen);
   sidebar.classList.toggle('is-open', isOpen);
   menuToggle.setAttribute('aria-expanded', String(isOpen));
@@ -245,13 +239,11 @@ function setHeroSection(target) {
         projectBackgroundVideo.src = videoSource;
         projectBackgroundVideo.load();
       }
-      if (!archiveOverlay.classList.contains('show')) {
-        projectBackgroundVideo.play().catch((error) => {
-          if (error.name !== 'AbortError') {
-            console.error('Unable to play the project background video.', error);
-          }
-        });
-      }
+      projectBackgroundVideo.play().catch((error) => {
+        if (error.name !== 'AbortError') {
+          console.error('Unable to play the project background video.', error);
+        }
+      });
     } else {
       projectBackgroundVideo.pause();
     }
@@ -292,110 +284,14 @@ function setHeroTitle(title) {
   setHeroText(heroTitle, title);
 }
 
-function showArchiveContent(title, description) {
-  archiveOverlay.classList.remove('project-window');
-  mainArea?.classList.add('archive-window-open');
-  projectBackgroundVideo?.pause();
-  archiveTitle.textContent = title;
-  archiveDescription.textContent = description;
-  if (archiveMedia) archiveMedia.replaceChildren();
-  archiveOverlay.classList.add('show');
-  archiveOverlay.setAttribute('aria-hidden', 'false');
-}
-
-function showMediaWindow() {
-  showArchiveContent('MEDIA ART', '미디어 아트 아카이브');
-  archiveOverlay.classList.add('project-window');
-  if (!archiveMedia) return;
-
-  const section = document.createElement('section');
-  section.className = 'archive-project-section';
-  const video = document.createElement('video');
-  video.src = './video/1.mp4';
-  video.controls = true;
-  video.autoplay = true;
-  video.muted = true;
-  video.playsInline = true;
-  section.append(video);
-  archiveMedia.append(section);
-}
-
-function showProjectWindow(title) {
-  const isFluidWorld = title === 'FLUID WORLD';
-  const isMutantSea = title === 'MUTANT SEA';
-  showArchiveContent(
-    isMutantSea ? '心海' : title,
-    isFluidWorld ? 'FLUID WORLD 프로젝트' : isMutantSea ? '心海' : '프로젝트'
-  );
-  archiveOverlay.classList.add('project-window');
-  if (!archiveMedia || (!isFluidWorld && !isMutantSea)) return;
-
-  const projectVideos = isFluidWorld
-    ? [{ label: '', src: './video/2-mobile.mp4', autoplay: true }]
-    : [{ label: '心海', src: './video/4-mobile.mp4', autoplay: false }];
-
-  projectVideos.forEach(({ label, src, autoplay }) => {
-    const section = document.createElement('section');
-    section.className = 'archive-project-section';
-    const video = document.createElement('video');
-    video.src = src;
-    video.controls = true;
-    video.autoplay = autoplay;
-    video.muted = true;
-    video.playsInline = true;
-    video.setAttribute('playsinline', '');
-    video.setAttribute('webkit-playsinline', '');
-    video.preload = 'auto';
-    if (label) {
-      const heading = document.createElement('h3');
-      heading.textContent = label;
-      section.append(heading);
-    }
-    section.append(video);
-    archiveMedia.append(section);
-    video.load();
-  });
-}
-
-function hideArchiveContent() {
-  archiveOverlay.classList.remove('show');
-  archiveOverlay.classList.remove('project-window');
-  mainArea?.classList.remove('archive-window-open');
-  archiveOverlay.setAttribute('aria-hidden', 'true');
-  archiveMedia?.querySelectorAll('video').forEach((video) => video.pause());
-  archiveMedia?.replaceChildren();
-  if (window.location.hash === '#projects' && selectedProjectTitle) {
-    const source = selectedProjectTitle === 'FLUID WORLD'
-      ? './video/2-mobile.mp4'
-      : './video/4-mobile.mp4';
-    if (projectBackgroundVideo) {
-      projectBackgroundVideo.muted = true;
-      projectBackgroundVideo.loop = true;
-      projectBackgroundVideo.playsInline = true;
-      if (!projectBackgroundVideo.currentSrc.endsWith(source)) {
-        projectBackgroundVideo.src = source;
-        projectBackgroundVideo.load();
-      }
-      projectBackgroundVideo.play().catch((error) => {
-        if (error.name !== 'AbortError') {
-          console.error('Unable to resume the project background video.', error);
-        }
-      });
-    }
-  }
-}
-
 archiveButtons.forEach((button) => {
   button.addEventListener('click', (event) => {
     const target = button.getAttribute('data-target') || 'home';
     const label = button.getAttribute('data-label');
-    const description = button.getAttribute('data-description') || `${label} 섹션으로 이동합니다.`;
 
     event.preventDefault();
     event.stopPropagation();
-    hideArchiveContent();
     setHeroSection(target);
-    if (target === 'media') showMediaWindow();
     if (target) {
       window.location.hash = target;
     }
@@ -411,7 +307,6 @@ archiveButtons.forEach((button) => {
 document.querySelectorAll('a.menu-item, .menu-link, .top-nav a').forEach((item) => {
   item.addEventListener('click', (event) => {
     const target = item.getAttribute('data-target') || 'home';
-    hideArchiveContent();
     if (target === 'projects') selectedProjectTitle = '';
     setHeroSection(target);
     if (target) {
@@ -432,7 +327,6 @@ document.querySelectorAll('.project-detail-item').forEach((projectItem) => {
     selectedProjectTitle = projectTitle;
     setHeroSection('projects');
     setHeroTitle(projectTitle === 'MUTANT SEA' ? '心海' : projectTitle);
-    showProjectWindow(projectTitle);
   };
 
   projectItem.addEventListener('click', selectProject);
@@ -441,15 +335,6 @@ document.querySelectorAll('.project-detail-item').forEach((projectItem) => {
       selectProject(event);
     }
   });
-});
-
-if (archiveClose) {
-  archiveClose.addEventListener('click', hideArchiveContent);
-}
-archiveOverlay.addEventListener('click', (event) => {
-  if (event.target === archiveOverlay) {
-    hideArchiveContent();
-  }
 });
 
 const initialTarget = (window.location.hash || '#home').slice(1).trim().toLowerCase();
