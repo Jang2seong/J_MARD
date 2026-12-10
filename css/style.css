@@ -1389,7 +1389,8 @@ img, canvas, video, svg {
   }
 
   .project-artwork img {
-    object-position: 58% center;
+    object-fit: contain;
+    object-position: center;
   }
 
   .project-artwork::after {
@@ -1398,6 +1399,11 @@ img, canvas, video, svg {
 
   .project-second-artwork::after {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.82) 48%, rgba(255, 255, 255, 0.18) 100%);
+  }
+
+  .project-second-artwork img {
+    object-fit: contain;
+    object-position: center;
   }
 
   .project-second-statement {
