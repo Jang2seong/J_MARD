@@ -72,8 +72,8 @@ const imageBase = './images/';
 const paintingSlides = [
   {
     image: 'cloud.png',
-    alt: '뭉게구름 회화 작품',
-    caption: '뭉게구름'
+    alt: 'Cumulus Cloud painting',
+    caption: 'Cumulus Cloud'
   },
   {
     image: 'blossom.png',
