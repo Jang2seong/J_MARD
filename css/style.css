@@ -450,7 +450,7 @@ img, canvas, video, svg {
 }
 
 .social-links .behance-e {
-  stroke: #111;
+  stroke: #fff;
 }
 
 .social-links .email-icon {
@@ -458,27 +458,27 @@ img, canvas, video, svg {
 }
 
 .social-links .palette-main {
-  stroke: #d7263d;
+  stroke: #8b5e3c;
 }
 
 .social-links .palette-dot--one {
-  fill: #f3b61f;
-  stroke: #f3b61f;
+  fill: #c69c6d;
+  stroke: #c69c6d;
 }
 
 .social-links .palette-dot--two {
-  fill: #22a06b;
-  stroke: #22a06b;
+  fill: #a67c52;
+  stroke: #a67c52;
 }
 
 .social-links .palette-dot--three {
-  fill: #4f7cff;
-  stroke: #4f7cff;
+  fill: #8b5e3c;
+  stroke: #8b5e3c;
 }
 
 .social-links .palette-dot--four {
-  fill: #d7263d;
-  stroke: #d7263d;
+  fill: #6f4e37;
+  stroke: #6f4e37;
 }
 
 .menu-item a:hover,
