@@ -1415,7 +1415,7 @@ img, canvas, video, svg {
     top: 48px;
     right: 20px;
     left: 20px;
-    font-size: 12px;
+    font-size: 10px;
     line-height: 1.9;
   }
 
@@ -1427,7 +1427,7 @@ img, canvas, video, svg {
   .main-area.projects-visible .project-statement {
     gap: 14px;
     margin-top: 24px;
-    font-size: 12px;
+    font-size: 10px;
     line-height: 1.9;
   }
 
