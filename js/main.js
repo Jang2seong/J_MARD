@@ -230,24 +230,13 @@ function setHeroSection(target) {
   }
   if (projectStatement) projectStatement.setAttribute('aria-hidden', String(!showsProjectStatement));
   if (projectBackgroundVideo) {
-    projectBackgroundVideo.muted = true;
-    projectBackgroundVideo.loop = true;
-    projectBackgroundVideo.playsInline = true;
-    projectBackgroundVideo.setAttribute('playsinline', '');
-    projectBackgroundVideo.setAttribute('webkit-playsinline', '');
     if (showsProjectVideoBackground) {
-      const videoSource = showsFluidWorld ? './video/2-mobile.mp4' : './video/4-mobile.mp4';
-      if (!projectBackgroundVideo.currentSrc.endsWith(videoSource)) {
-        projectBackgroundVideo.src = videoSource;
-        projectBackgroundVideo.load();
+      const mediaSource = showsFluidWorld ? './video/2-mobile.webp' : './video/4-mobile.webp';
+      if (!projectBackgroundVideo.currentSrc.endsWith(mediaSource)) {
+        projectBackgroundVideo.src = mediaSource;
       }
-      projectBackgroundVideo.play().catch((error) => {
-        if (error.name !== 'AbortError') {
-          console.error('Unable to play the project background video.', error);
-        }
-      });
     } else {
-      projectBackgroundVideo.pause();
+      projectBackgroundVideo.removeAttribute('src');
     }
   }
 
