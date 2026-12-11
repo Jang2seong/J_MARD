@@ -381,53 +381,56 @@ img, canvas, video, svg {
 
 .social-links a:hover,
 .social-links a:focus-visible {
-  color: #fff;
+  transform: translateY(-2px);
 }
 
 .social-links a {
   display: inline-flex;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .social-links a:first-child {
-  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
-  color: #fff;
+  background: transparent;
+  color: #e4405f;
 }
 
 .social-links a:nth-child(2) {
-  background: #1769ff;
-  color: #fff;
+  background: transparent;
+  color: #1769ff;
 }
 
 .social-links a:nth-child(3) {
-  background: #ea4335;
-  color: #fff;
+  background: transparent;
+  color: #ea4335;
 }
 
 .social-links a:nth-child(4) {
-  background: #d7263d;
-  color: #fff;
+  background: transparent;
+  color: #d7263d;
 }
 
 .social-links a:first-child svg,
 .social-links a:nth-child(2) svg,
 .social-links a:nth-child(3) svg,
 .social-links a:nth-child(4) svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 .social-links svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -438,12 +441,8 @@ img, canvas, video, svg {
 }
 
 .social-links .social-brand-wordmark {
-  fill: currentColor;
-  stroke: none;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -1.5px;
+  fill: none;
+  stroke: currentColor;
 }
 
 .menu-item a:hover,
