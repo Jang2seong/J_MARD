@@ -451,6 +451,7 @@ img, canvas, video, svg {
 
 .social-links .behance-e {
   stroke: #1769ff;
+  stroke-width: 2.2;
 }
 
 .social-links .email-icon {
