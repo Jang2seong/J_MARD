@@ -398,7 +398,7 @@ img, canvas, video, svg {
 
 .social-links a:first-child {
   background: transparent;
-  color: #e4405f;
+  color: #d62976;
 }
 
 .social-links a:nth-child(2) {
@@ -443,6 +443,42 @@ img, canvas, video, svg {
 .social-links .social-brand-wordmark {
   fill: none;
   stroke: currentColor;
+}
+
+.social-links .behance-letter {
+  stroke: #1769ff;
+}
+
+.social-links .behance-e {
+  stroke: #111;
+}
+
+.social-links .email-icon {
+  color: #fff;
+}
+
+.social-links .palette-main {
+  stroke: #d7263d;
+}
+
+.social-links .palette-dot--one {
+  fill: #f3b61f;
+  stroke: #f3b61f;
+}
+
+.social-links .palette-dot--two {
+  fill: #22a06b;
+  stroke: #22a06b;
+}
+
+.social-links .palette-dot--three {
+  fill: #4f7cff;
+  stroke: #4f7cff;
+}
+
+.social-links .palette-dot--four {
+  fill: #d7263d;
+  stroke: #d7263d;
 }
 
 .menu-item a:hover,
