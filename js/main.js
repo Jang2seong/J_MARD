@@ -231,12 +231,21 @@ function setHeroSection(target) {
   if (projectStatement) projectStatement.setAttribute('aria-hidden', String(!showsProjectStatement));
   if (projectBackgroundVideo) {
     if (showsProjectVideoBackground) {
-      const mediaSource = showsFluidWorld ? './video/2-mobile.webp' : './video/4-mobile.webp';
+      const mediaSource = showsFluidWorld ? './video/2-mobile.mp4' : './video/4-mobile.mp4';
+      const posterSource = showsFluidWorld ? './video/2-mobile.webp' : './video/4-mobile.webp';
+      if (projectBackgroundVideo.poster !== new URL(posterSource, location.href).href) {
+        projectBackgroundVideo.poster = posterSource;
+      }
       if (!projectBackgroundVideo.currentSrc.endsWith(mediaSource)) {
         projectBackgroundVideo.src = mediaSource;
+        projectBackgroundVideo.load();
       }
+      projectBackgroundVideo.play().catch(() => {});
     } else {
+      projectBackgroundVideo.pause();
       projectBackgroundVideo.removeAttribute('src');
+      projectBackgroundVideo.removeAttribute('poster');
+      projectBackgroundVideo.load();
     }
   }
 

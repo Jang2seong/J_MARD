@@ -15,4 +15,10 @@
   Header set Permissions-Policy "geolocation=(), camera=(), microphone=(), interest-cohort=()"
 </IfModule>
 
+<IfModule mod_headers.c>
+  <FilesMatch "\.(mp4|mov|webp)$">
+    Header set Cache-Control "public, max-age=604800, immutable"
+  </FilesMatch>
+</IfModule>
+
 # Optional: accept CSP reports via mod_security or server-side script at /csp-report

@@ -75,7 +75,15 @@ app.post('/csp-report', express.json({
 });
 
 // 정적 파일 제공 (워크스페이스 루트)
-app.use(express.static(path.join(__dirname)));
+app.use(express.static(path.join(__dirname), {
+  setHeaders(res, filePath) {
+    if (/\.(mp4|mov|webp)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+    } else if (/\.(css|js)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+    }
+  }
+}));
 
 // SPA fallback: index.html
 app.get('*', (req, res) => {
