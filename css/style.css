@@ -1167,6 +1167,15 @@ img, canvas, video, svg {
 }
 
 .project-detail-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
   cursor: pointer;
   transition: color 0.2s ease, opacity 0.2s ease;
 }

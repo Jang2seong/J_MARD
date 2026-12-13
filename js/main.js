@@ -62,7 +62,7 @@ const menuToggle = document.getElementById('mobileMenuToggle');
 const sidebar = document.getElementById('mobileSidebar');
 const page = document.querySelector('.page');
 const dividerLine = document.querySelector('.divider-line');
-const projectsMenu = document.querySelector('a.menu-item[data-target="projects"]');
+const projectsMenu = document.querySelector('.menu-item[data-target="projects"]');
 const imageBase = './images/';
 const paintingSlides = [
   {
@@ -320,9 +320,7 @@ document.querySelectorAll('a.menu-item, .menu-link, .top-nav a').forEach((item) 
 });
 
 document.querySelectorAll('.project-detail-item').forEach((projectItem) => {
-  const selectProject = (event) => {
-    event.preventDefault();
-    event.stopPropagation();
+  const selectProject = () => {
     const projectTitle = projectItem.dataset.projectTitle || '';
     selectedProjectTitle = projectTitle;
     setHeroSection('projects');
@@ -330,11 +328,6 @@ document.querySelectorAll('.project-detail-item').forEach((projectItem) => {
   };
 
   projectItem.addEventListener('click', selectProject);
-  projectItem.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      selectProject(event);
-    }
-  });
 });
 
 const initialTarget = (window.location.hash || '#home').slice(1).trim().toLowerCase();
