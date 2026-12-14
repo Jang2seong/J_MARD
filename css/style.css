@@ -212,7 +212,8 @@ img, canvas, video, svg {
   top: 50%;
   right: clamp(50px, 6vw, 100px);
   z-index: 1;
-  width: min(38%, 520px);
+  width: min(56%, 760px);
+  gap: clamp(8px, 1vw, 16px);
   max-height: 72vh;
   align-items: center;
   overflow: hidden;
@@ -224,6 +225,8 @@ img, canvas, video, svg {
 }
 
 .profile-artwork img {
+  flex: 1 1 0;
+  min-width: 0;
   display: block;
   width: 100%;
   height: auto;
@@ -1386,11 +1389,13 @@ img, canvas, video, svg {
 
   .profile-artwork {
     top: 38vh;
-    right: 20px;
-    left: 20px;
+    right: 10px;
+    left: 10px;
     width: auto;
-    max-height: 42vh;
-    height: 42vh;
+    max-height: 52vh;
+    max-height: 52svh;
+    height: 52vh;
+    height: 52svh;
     transform: none;
     overflow: hidden;
   }
@@ -1843,8 +1848,11 @@ img, canvas, video, svg {
   }
 
   .profile-artwork {
-    top: 34vh;
-    height: 46vh;
+    top: 32vh;
+    max-height: 54vh;
+    max-height: 54svh;
+    height: 54vh;
+    height: 54svh;
   }
 }
 
