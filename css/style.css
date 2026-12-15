@@ -58,7 +58,11 @@ img, canvas, video, svg {
   min-height: 220svh;
   background:
     linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0) 72%),
-    url("../images/2.PNG") center top / cover no-repeat;
+    image-set(
+      url("../images/optimized/2-desktop.avif") type("image/avif"),
+      url("../images/optimized/2-desktop.webp") type("image/webp"),
+      url("../images/2.PNG") type("image/png")
+    ) center top / cover no-repeat;
 }
 
 .main-area.home-visible .hero {
@@ -213,7 +217,6 @@ img, canvas, video, svg {
   right: clamp(50px, 6vw, 100px);
   z-index: 1;
   width: min(56%, 760px);
-  gap: clamp(8px, 1vw, 16px);
   max-height: 72vh;
   align-items: center;
   overflow: hidden;
@@ -224,9 +227,13 @@ img, canvas, video, svg {
   display: flex;
 }
 
-.profile-artwork img {
+.profile-artwork picture {
   flex: 1 1 0;
+  height: 100%;
   min-width: 0;
+}
+
+.profile-artwork img {
   display: block;
   width: 100%;
   height: auto;
@@ -287,19 +294,98 @@ img, canvas, video, svg {
   display: block;
 }
 
+.mutant-sea-gallery {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  height: 500vh;
+  height: 500svh;
+  overflow: hidden;
+  background: #07141e;
+}
+
+.main-area.mutant-sea-visible .mutant-sea-gallery {
+  display: block;
+}
+
+.mutant-sea-gallery figure {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.mutant-sea-gallery figure::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.72) 16%, rgba(255, 255, 255, 0.3) 34%, transparent 58%);
+  content: "";
+  pointer-events: none;
+}
+
+.mutant-sea-gallery figure:nth-child(-n + 4)::after {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 34%;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.62));
+  content: "";
+  pointer-events: none;
+}
+
+.mutant-sea-gallery img {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.mutant-sea-overlay-text {
+  position: absolute;
+  right: clamp(20px, 7vw, 110px);
+  bottom: clamp(28px, 5vh, 64px);
+  left: clamp(20px, 7vw, 110px);
+  z-index: 3;
+  max-width: 760px;
+  margin: 0;
+  color: #fff;
+  font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-size: clamp(14px, 1.3vw, 18px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.8;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+}
+
 @media (min-width: 701px) and (max-width: 1440px) {
   .main-area.project-video-background-visible .project-background-video {
+    position: fixed;
     inset: 0 auto auto 0;
     width: 100%;
     height: 100vh;
     height: 100svh;
     object-fit: cover;
-    object-position: center 52%;
+    object-position: center top;
     opacity: 0.62;
   }
 
   .main-area.fluid-world-project-visible .project-background-video {
     transform: none;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .main-area.project-video-background-visible .hero p,
+  .main-area.mutant-sea-visible .hero p {
+    margin-top: 0;
+    transform: translateY(-12px);
   }
 }
 
@@ -872,18 +958,29 @@ img, canvas, video, svg {
   min-height: 220svh;
 }
 
-.main-area.fluid-world-visible .hero {
+.main-area.mutant-sea-visible {
+  min-height: 500vh;
+  min-height: 500svh;
+}
+
+.main-area.fluid-world-visible .hero,
+.main-area.project-video-background-visible .hero,
+.main-area.mutant-sea-visible .hero {
   top: 112px;
   left: clamp(50px, 7vw, 110px);
   transform: none;
 }
 
-.main-area.fluid-world-visible .hero h1 {
+.main-area.fluid-world-visible .hero h1,
+.main-area.project-video-background-visible .hero h1,
+.main-area.mutant-sea-visible .hero h1 {
   font-size: clamp(34px, 3.2vw, 56px);
   letter-spacing: clamp(4px, 1vw, 12px);
 }
 
-.main-area.fluid-world-visible .hero p {
+.main-area.fluid-world-visible .hero p,
+.main-area.project-video-background-visible .hero p,
+.main-area.mutant-sea-visible .hero p {
   margin-top: 10px;
 }
 
@@ -1366,6 +1463,13 @@ img, canvas, video, svg {
 /* 모바일 */
 @media (max-width: 700px) {
   .main-area.home-visible {
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0) 72%),
+      image-set(
+        url("../images/optimized/2-mobile.avif") type("image/avif"),
+        url("../images/optimized/2-mobile.webp") type("image/webp"),
+        url("../images/2.PNG") type("image/png")
+      );
     background-size: 100% auto;
     background-position: center top;
   }
@@ -1601,13 +1705,17 @@ img, canvas, video, svg {
     padding-top: 0;
   }
 
-  .main-area.fluid-world-visible .hero {
+  .main-area.fluid-world-visible .hero,
+  .main-area.project-video-background-visible .hero,
+  .main-area.mutant-sea-visible .hero {
     top: 78px;
     left: 20px;
     right: 20px;
   }
 
-  .main-area.fluid-world-visible .hero h1 {
+  .main-area.fluid-world-visible .hero h1,
+  .main-area.project-video-background-visible .hero h1,
+  .main-area.mutant-sea-visible .hero h1 {
     font-size: clamp(24px, 6.5vw, 30px);
     letter-spacing: clamp(3px, 1.5vw, 6px);
   }
@@ -1831,7 +1939,9 @@ img, canvas, video, svg {
 
 @media (max-width: 700px) and (max-height: 620px) {
   .main-area.artwork-visible .hero,
-  .main-area.fluid-world-visible .hero {
+  .main-area.fluid-world-visible .hero,
+  .main-area.project-video-background-visible .hero,
+  .main-area.mutant-sea-visible .hero {
     top: 58px;
   }
 

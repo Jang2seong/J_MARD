@@ -9,6 +9,8 @@
 
   <title>J_MARD</title>
 
+  <link rel="preload" as="image" href="./images/optimized/2-desktop.avif" type="image/avif" fetchpriority="high" media="(min-width: 701px)">
+  <link rel="preload" as="image" href="./images/optimized/2-mobile.avif" type="image/avif" fetchpriority="high" media="(max-width: 700px)">
   <link rel="stylesheet" href="css/style.css?v=brand-social-lines">
 </head>
 
@@ -19,21 +21,68 @@
     <main class="main-area" id="home">
 
       <video id="projectBackgroundVideo" class="project-background-video" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
+      <section class="mutant-sea-gallery" aria-label="심해 프로젝트 이미지" aria-hidden="true">
+        <figure>
+          <img src="./images/%E1%84%89%E1%85%A9%E1%86%AB%E1%84%80%E1%85%A6.png" alt="손게" width="1672" height="941" loading="lazy" decoding="async">
+          <p class="mutant-sea-overlay-text">심해 프로젝트는 인체의 부위와 해양생물들을 결합하여, 기존의 해양 생태계의 질서를 변형시킨 공간이다.</p>
+        </figure>
+        <figure>
+          <img src="./images/%E1%84%87%E1%85%A1%E1%86%AF%E1%84%90%E1%85%A9%E1%86%B8%E1%84%8C%E1%85%A9%E1%84%80%E1%85%A2.png" alt="발톱조개" width="1672" height="941" loading="lazy" decoding="async">
+          <p class="mutant-sea-overlay-text">각 생물체마다 인간의 욕구와 습성을 그대로 표출하는 모습을 나타내며,<br>생존,질병,약육강식,공생관계를 스크린에 투영시켜 다큐멘터리 형식의 스토리를 구성한다.</p>
+        </figure>
+        <figure>
+          <p class="mutant-sea-overlay-text">이 생물체들은 어딘가로부터 분리되어 통제가 불가능한 모습 같았다.</p>
+          <img src="./images/%E1%84%89%E1%85%B5%E1%86%B7%E1%84%92%E1%85%A2%E1%84%82%E1%85%AC%E1%84%80%E1%85%A5%E1%84%87%E1%85%AE%E1%86%A8.png" alt="심해뇌거북" width="1672" height="940" loading="lazy" decoding="async">
+        </figure>
+        <figure>
+          <p class="mutant-sea-overlay-text">어느 시점부터 왜곡되었는지,바다 속으로 들어가며 그 사연을 따라간다.</p>
+          <img src="./images/%E1%84%8E%E1%85%A5%E1%86%A8%E1%84%8E%E1%85%AE%E1%84%92%E1%85%A2%E1%84%86%E1%85%A1.png" alt="척추해마" width="1672" height="941" loading="lazy" decoding="async">
+        </figure>
+        <figure>
+          <img src="./images/%E1%84%80%E1%85%AE%E1%84%89%E1%85%A5%E1%86%AF%20%E1%84%86%E1%85%A1%E1%86%AF%E1%84%86%E1%85%B5%E1%84%8C%E1%85%A1%E1%86%AF%20%E1%84%80%E1%85%AE%E1%86%AB%E1%84%85%E1%85%A1%E1%86%A8.jpeg" alt="구설말미잘군락" width="1536" height="864" loading="lazy" decoding="async">
+        </figure>
+      </section>
       <div class="profile-artwork">
-        <img src="./images/1.jpeg" alt="작품을 그리고 있는 모습">
-        <img src="./images/8.JPG" alt="의자에 앉아 종이를 읽는 인물" width="667" height="999" loading="lazy" decoding="async">
+        <picture>
+          <source media="(max-width: 700px)" srcset="./images/optimized/1-mobile.avif" type="image/avif">
+          <source media="(max-width: 700px)" srcset="./images/optimized/1-mobile.webp" type="image/webp">
+          <source srcset="./images/optimized/1-desktop.avif" type="image/avif">
+          <source srcset="./images/optimized/1-desktop.webp" type="image/webp">
+          <img src="./images/1.jpeg" alt="작품을 그리고 있는 모습" width="1186" height="1199" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <img src="./images/8.JPG" alt="의자에 앉아 종이를 읽는 인물" width="667" height="999" loading="lazy" decoding="async">
+        </picture>
       </div>
 
       <div class="contact-artwork" aria-hidden="true">
-        <img src="./images/igloo-landscape.png" alt="">
+        <picture>
+          <source media="(max-width: 700px)" srcset="./images/optimized/igloo-landscape-mobile.avif" type="image/avif">
+          <source media="(max-width: 700px)" srcset="./images/optimized/igloo-landscape-mobile.webp" type="image/webp">
+          <source srcset="./images/optimized/igloo-landscape-desktop.avif" type="image/avif">
+          <source srcset="./images/optimized/igloo-landscape-desktop.webp" type="image/webp">
+          <img src="./images/igloo-landscape.png" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+        </picture>
       </div>
 
       <div class="project-artwork" aria-hidden="true">
-        <img src="./images/project-main.png" alt="">
+        <picture>
+          <source media="(max-width: 700px)" srcset="./images/optimized/project-main-mobile.avif" type="image/avif">
+          <source media="(max-width: 700px)" srcset="./images/optimized/project-main-mobile.webp" type="image/webp">
+          <source srcset="./images/optimized/project-main-desktop.avif" type="image/avif">
+          <source srcset="./images/optimized/project-main-desktop.webp" type="image/webp">
+          <img src="./images/project-main.png" alt="" width="768" height="768" loading="lazy" decoding="async">
+        </picture>
       </div>
 
       <section class="project-second-artwork" aria-label="프로젝트 두 번째 작품">
-        <img src="./images/project-second.png" alt="꽃 풍경">
+        <picture>
+          <source media="(max-width: 700px)" srcset="./images/optimized/project-second-mobile.avif" type="image/avif">
+          <source media="(max-width: 700px)" srcset="./images/optimized/project-second-mobile.webp" type="image/webp">
+          <source srcset="./images/optimized/project-second-desktop.avif" type="image/avif">
+          <source srcset="./images/optimized/project-second-desktop.webp" type="image/webp">
+          <img src="./images/project-second.png" alt="꽃 풍경" width="768" height="768" loading="lazy" decoding="async">
+        </picture>
         <p class="project-second-statement">새롭게 형성된 질서체계를 기존 세계에 개입 시켰을때 나타나는 변화와 긴장감을 스크린으로 시각화하여,<br>관객과 작품이 상호작용하는 몰입형 전시와 예술과 과학을 융합한 콘텐츠들을 제작하는 방향을 지향한다.</p>
       </section>
 
@@ -61,7 +110,11 @@
         <div class="painting-container">
           <div class="painting-left">
             <div class="painting-image-wrap">
-              <img id="paintingImage" src="./images/cloud.png" alt="뭉게구름 회화 작품" class="painting-image">
+              <picture>
+                <source id="paintingAvifSource" srcset="./images/optimized/cloud-desktop.avif 1680w, ./images/optimized/cloud-mobile.avif 840w" sizes="(max-width: 700px) calc(100vw - 40px), min(840px, 100%)" type="image/avif">
+                <source id="paintingWebpSource" srcset="./images/optimized/cloud-desktop.webp 1680w, ./images/optimized/cloud-mobile.webp 840w" sizes="(max-width: 700px) calc(100vw - 40px), min(840px, 100%)" type="image/webp">
+                <img id="paintingImage" src="./images/cloud.png" alt="뭉게구름 회화 작품" class="painting-image" width="3858" height="2634" loading="lazy" decoding="async">
+              </picture>
             </div>
             <button type="button" id="paintingPrev" class="painting-nav painting-nav--left" aria-label="Previous artwork">‹</button>
             <button type="button" id="paintingNext" class="painting-nav painting-nav--right" aria-label="Next artwork">›</button>

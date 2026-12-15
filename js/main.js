@@ -63,29 +63,30 @@ const sidebar = document.getElementById('mobileSidebar');
 const page = document.querySelector('.page');
 const dividerLine = document.querySelector('.divider-line');
 const projectsMenu = document.querySelector('.menu-item[data-target="projects"]');
-const imageBase = './images/';
+const imageBase = './images/optimized/';
+const originalImageBase = './images/';
+const paintingAvifSource = document.getElementById('paintingAvifSource');
+const paintingWebpSource = document.getElementById('paintingWebpSource');
 const paintingSlides = [
   {
-    image: 'cloud.png',
+    image: 'cloud',
+    fallback: 'cloud.png',
     alt: 'Cumulus Cloud painting',
     caption: 'Cumulus Cloud'
   },
   {
-    image: 'blossom.png',
+    image: 'blossom',
+    fallback: 'blossom.png',
     alt: 'Blossom painting',
     caption: 'Blossom'
   },
   {
-    image: 'sea weve.png',
+    image: 'sea-weve',
+    fallback: 'sea weve.png',
     alt: 'Sea Wave painting',
     caption: 'Sea Wave'
   }
 ];
-const paintingPreloadImages = paintingSlides.map((slide) => {
-  const img = new Image();
-  img.src = `${imageBase}${slide.image}`;
-  return img;
-});
 
 function setSidebarOpen(isOpen) {
   if (!menuToggle || !sidebar || !page) return;
@@ -132,7 +133,13 @@ function updatePaintingSlide(index, animate = true) {
     paintingImage.classList.add('fade-in');
   };
 
-  paintingImage.src = `${imageBase}${slide.image}`;
+  if (paintingAvifSource) {
+    paintingAvifSource.srcset = `${imageBase}${slide.image}-desktop.avif 1680w, ${imageBase}${slide.image}-mobile.avif 840w`;
+  }
+  if (paintingWebpSource) {
+    paintingWebpSource.srcset = `${imageBase}${slide.image}-desktop.webp 1680w, ${imageBase}${slide.image}-mobile.webp 840w`;
+  }
+  paintingImage.src = `${originalImageBase}${slide.fallback}`;
   paintingImage.alt = slide.alt;
   if (paintingCaption) {
     paintingCaption.textContent = slide.caption;
@@ -214,7 +221,7 @@ function setHeroSection(target) {
   const showsFluidWorld = target === 'projects' && selectedProjectTitle === 'FLUID WORLD';
   const showsMutantSea = target === 'projects' && selectedProjectTitle === 'MUTANT SEA';
   const showsProjectStatement = target === 'projects' && !selectedProjectTitle;
-  const showsProjectVideoBackground = showsFluidWorld || showsMutantSea;
+  const showsProjectVideoBackground = showsFluidWorld;
   setHeroTitle(section.title);
   if (heroSubtitle) setHeroText(heroSubtitle, section.subtitle);
   if (heroSection) heroSection.classList.toggle('hero--section', target !== 'home');
@@ -225,14 +232,17 @@ function setHeroSection(target) {
     mainArea.classList.toggle('contact-visible', target === 'contact');
     mainArea.classList.toggle('fluid-world-visible', showsFluidWorld);
     mainArea.classList.toggle('fluid-world-project-visible', showsFluidWorld);
+    mainArea.classList.toggle('mutant-sea-visible', showsMutantSea);
     mainArea.classList.toggle('projects-visible', showsProjectStatement);
     mainArea.classList.toggle('project-video-background-visible', showsProjectVideoBackground);
   }
   if (projectStatement) projectStatement.setAttribute('aria-hidden', String(!showsProjectStatement));
+  const mutantSeaGallery = document.querySelector('.mutant-sea-gallery');
+  if (mutantSeaGallery) mutantSeaGallery.setAttribute('aria-hidden', String(!showsMutantSea));
   if (projectBackgroundVideo) {
     if (showsProjectVideoBackground) {
-      const mediaSource = showsFluidWorld ? './video/2-mobile.mp4' : './video/4-mobile.mp4';
-      const posterSource = showsFluidWorld ? './video/2-mobile.webp' : './video/4-mobile.webp';
+      const mediaSource = './video/2.mov';
+      const posterSource = './video/2-mobile.webp';
       if (projectBackgroundVideo.poster !== new URL(posterSource, location.href).href) {
         projectBackgroundVideo.poster = posterSource;
       }
