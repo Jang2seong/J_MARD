@@ -57,7 +57,7 @@ img, canvas, video, svg {
   min-height: 220vh;
   min-height: 220svh;
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0) 72%),
+    linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.96) 10%, rgba(255, 255, 255, 0.72) 28%, rgba(255, 255, 255, 0.25) 52%, rgba(255, 255, 255, 0) 72%),
     image-set(
       url("../images/optimized/2-desktop.avif") type("image/avif"),
       url("../images/optimized/2-desktop.webp") type("image/webp"),
@@ -978,6 +978,10 @@ img, canvas, video, svg {
   letter-spacing: clamp(4px, 1vw, 12px);
 }
 
+.main-area.mutant-sea-visible .hero h1 {
+  font-size: clamp(52px, 5.5vw, 92px);
+}
+
 .main-area.fluid-world-visible .hero p,
 .main-area.project-video-background-visible .hero p,
 .main-area.mutant-sea-visible .hero p {
@@ -1464,7 +1468,7 @@ img, canvas, video, svg {
 @media (max-width: 700px) {
   .main-area.home-visible {
     background-image:
-      linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0) 72%),
+      linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.96) 10%, rgba(255, 255, 255, 0.72) 28%, rgba(255, 255, 255, 0.25) 52%, rgba(255, 255, 255, 0) 72%),
       image-set(
         url("../images/optimized/2-mobile.avif") type("image/avif"),
         url("../images/optimized/2-mobile.webp") type("image/webp"),
@@ -1718,6 +1722,10 @@ img, canvas, video, svg {
   .main-area.mutant-sea-visible .hero h1 {
     font-size: clamp(24px, 6.5vw, 30px);
     letter-spacing: clamp(3px, 1.5vw, 6px);
+  }
+
+  .main-area.mutant-sea-visible .hero h1 {
+    font-size: clamp(42px, 13vw, 72px);
   }
 
   .hero-artwork {

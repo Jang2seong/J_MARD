@@ -223,7 +223,11 @@ function setHeroSection(target) {
   const showsProjectStatement = target === 'projects' && !selectedProjectTitle;
   const showsProjectVideoBackground = showsFluidWorld;
   setHeroTitle(section.title);
-  if (heroSubtitle) setHeroText(heroSubtitle, section.subtitle);
+  if (heroSubtitle) {
+    const subtitle = showsMutantSea ? 'THE OCEAN WITHIN' : section.subtitle;
+    heroSubtitle.hidden = false;
+    setHeroText(heroSubtitle, subtitle);
+  }
   if (heroSection) heroSection.classList.toggle('hero--section', target !== 'home');
   if (mainArea) {
     mainArea.classList.toggle('home-visible', target === 'home');
