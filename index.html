@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; media-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -11,7 +10,7 @@
 
   <link rel="preload" as="image" href="./images/optimized/2-desktop.avif" type="image/avif" fetchpriority="high" media="(min-width: 701px)">
   <link rel="preload" as="image" href="./images/optimized/2-mobile.avif" type="image/avif" fetchpriority="high" media="(max-width: 700px)">
-  <link rel="stylesheet" href="css/style.css?v=brand-social-lines">
+  <link rel="stylesheet" href="css/style.css?v=projects-title">
 </head>
 
 <body>
@@ -42,16 +41,6 @@
           <img src="./images/mutant-sea-fifth.jpeg" alt="구설말미잘군락" width="1536" height="864" loading="eager" decoding="async">
         </figure>
       </section>
-      <div class="profile-artwork">
-        <picture>
-          <source media="(max-width: 700px)" srcset="./images/optimized/1-mobile.avif" type="image/avif">
-          <source media="(max-width: 700px)" srcset="./images/optimized/1-mobile.webp" type="image/webp">
-          <source srcset="./images/optimized/1-desktop.avif" type="image/avif">
-          <source srcset="./images/optimized/1-desktop.webp" type="image/webp">
-          <img src="./images/1.jpeg" alt="작품을 그리고 있는 모습" width="1186" height="1199" loading="lazy" decoding="async">
-        </picture>
-      </div>
-
       <div class="contact-artwork" aria-hidden="true">
         <picture>
           <source media="(max-width: 700px)" srcset="./images/optimized/igloo-landscape-mobile.avif" type="image/avif">
@@ -81,6 +70,14 @@
           <img src="./images/project-second.png" alt="꽃 풍경" width="768" height="768" loading="lazy" decoding="async">
         </picture>
         <p class="project-second-statement">새롭게 형성된 질서체계를 기존 세계에 개입 시켰을때 나타나는 변화와 긴장감을 스크린으로 시각화하여,<br>관객과 작품이 상호작용하는 몰입형 전시와 예술과 과학을 융합한 콘텐츠들을 제작하는 방향을 지향한다.</p>
+        <div class="works-context-menu" id="worksContextMenu" role="dialog" aria-label="WORKS 메뉴" aria-hidden="true">
+          <button type="button" data-action="save">사이트에 저장하기</button>
+          <button type="button" data-action="back">뒤로</button>
+          <button type="button" data-action="reload">페이지 다시 로드</button>
+          <button type="button" data-action="bookmark">북마크</button>
+          <button type="button" data-action="save-page">페이지 저장...</button>
+          <button type="button" data-action="print">페이지 인쇄...</button>
+        </div>
       </section>
 
       <header class="top-header">
@@ -164,18 +161,21 @@
           </span>
         </a>
 
-        <div class="menu-item archive-item" data-target="archive">
+        <div class="menu-item works-item" data-target="archive">
           <span class="menu-number">03</span>
 
           <div>
-            <a href="#archive" class="menu-link" data-target="archive">
-              <strong class="menu-title">ARCHIVE</strong>
-              <span class="menu-subtitle">작품 아카이브</span>
+            <a href="#archive" class="menu-link" data-target="archive" aria-controls="worksContextMenu">
+              <strong class="menu-title">WORKS</strong>
+              <span class="menu-subtitle">WORKS</span>
             </a>
-
             <div class="archive-submenu" role="group" aria-label="Archive categories">
               <button type="button" class="archive-submenu-link" data-label="Painting" data-target="painting">painting</button>
               <button type="button" class="archive-submenu-link" data-label="Media Art" data-target="media">media art</button>
+            </div>
+            <div class="menu-project-detail">
+              <button type="button" class="project-detail-item" data-project-title="FLUID WORLD">FLUID WORLD</button>
+              <button type="button" class="project-detail-item" data-project-title="MUTANT SEA">心海</button>
             </div>
           </div>
         </div>
@@ -188,10 +188,6 @@
               <strong class="menu-title">PROJECTS</strong>
               <span class="menu-subtitle">프로젝트</span>
             </a>
-            <div class="menu-project-detail">
-              <button type="button" class="project-detail-item" data-project-title="FLUID WORLD">FLUID WORLD</button>
-              <button type="button" class="project-detail-item" data-project-title="MUTANT SEA">心海</button>
-            </div>
           </div>
         </div>
 
@@ -236,6 +232,6 @@
 
   </div>
 
-  <script src="js/main.js?v=mobile-project-animation" defer></script>
+  <script src="js/main.js?v=projects-title" defer></script>
 </body>
 </html>

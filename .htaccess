@@ -19,6 +19,9 @@
   <FilesMatch "\.(mp4|mov|webp)$">
     Header set Cache-Control "public, max-age=604800, immutable"
   </FilesMatch>
+  <FilesMatch "^images/optimized/.*\.(avif|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
 </IfModule>
 
 # Optional: accept CSP reports via mod_security or server-side script at /csp-report

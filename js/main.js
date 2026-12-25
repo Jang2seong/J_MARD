@@ -63,6 +63,8 @@ const sidebar = document.getElementById('mobileSidebar');
 const page = document.querySelector('.page');
 const dividerLine = document.querySelector('.divider-line');
 const projectsMenu = document.querySelector('.menu-item[data-target="projects"]');
+const worksContextMenu = document.getElementById('worksContextMenu');
+const projectSecondArtwork = document.querySelector('.project-second-artwork');
 const imageBase = './images/optimized/';
 const originalImageBase = './images/';
 const paintingAvifSource = document.getElementById('paintingAvifSource');
@@ -116,6 +118,7 @@ if (projectsMenu) {
 const sectionOrder = ['home', 'archive', 'painting', 'media', 'about', 'projects', 'contact'];
 let currentPaintingIndex = 0;
 let selectedProjectTitle = '';
+let worksPopupActive = false;
 let scrollTimeout = null;
 
 function updatePaintingSlide(index, animate = true) {
@@ -200,13 +203,14 @@ function setHeroSection(target) {
   document.querySelectorAll('.side-menu .menu-item[data-target]').forEach((item) => {
     const menuTarget = item.getAttribute('data-target');
     const isCurrent = menuTarget === target || (
-      menuTarget === 'archive' && ['painting', 'media'].includes(target)
+      menuTarget === 'archive' && ['painting', 'media', 'projects'].includes(target)
     );
     if (isCurrent) {
       item.setAttribute('aria-current', 'page');
     } else {
       item.removeAttribute('aria-current');
     }
+
   });
   archiveButtons.forEach((button) => {
     if (button.getAttribute('data-target') === target) {
@@ -220,12 +224,14 @@ function setHeroSection(target) {
   const showsArtwork = target === 'painting';
   const showsFluidWorld = target === 'projects' && selectedProjectTitle === 'FLUID WORLD';
   const showsMutantSea = target === 'projects' && selectedProjectTitle === 'MUTANT SEA';
-  const showsProjectStatement = target === 'projects' && !selectedProjectTitle;
+  const showsProjectOverview = target === 'projects' && !selectedProjectTitle;
+  const showsWorksContent = showsProjectOverview && worksPopupActive;
+  const showsProjectsTitleOnly = showsProjectOverview && !worksPopupActive;
   const showsProjectVideoBackground = showsFluidWorld;
-  setHeroTitle(section.title);
+  setHeroTitle(worksPopupActive && target === 'projects' ? 'WORKS' : section.title);
   if (heroSubtitle) {
     const subtitle = showsMutantSea ? 'THE OCEAN WITHIN' : section.subtitle;
-    heroSubtitle.hidden = false;
+    heroSubtitle.hidden = showsProjectsTitleOnly;
     setHeroText(heroSubtitle, subtitle);
   }
   if (heroSection) heroSection.classList.toggle('hero--section', target !== 'home');
@@ -237,10 +243,11 @@ function setHeroSection(target) {
     mainArea.classList.toggle('fluid-world-visible', showsFluidWorld);
     mainArea.classList.toggle('fluid-world-project-visible', showsFluidWorld);
     mainArea.classList.toggle('mutant-sea-visible', showsMutantSea);
-    mainArea.classList.toggle('projects-visible', showsProjectStatement);
+    mainArea.classList.toggle('projects-visible', showsWorksContent);
+    mainArea.classList.toggle('projects-title-only', showsProjectsTitleOnly);
     mainArea.classList.toggle('project-video-background-visible', showsProjectVideoBackground);
   }
-  if (projectStatement) projectStatement.setAttribute('aria-hidden', String(!showsProjectStatement));
+  if (projectStatement) projectStatement.setAttribute('aria-hidden', String(!showsWorksContent));
   const mutantSeaGallery = document.querySelector('.mutant-sea-gallery');
   if (mutantSeaGallery) mutantSeaGallery.setAttribute('aria-hidden', String(!showsMutantSea));
   if (projectBackgroundVideo) {
@@ -274,6 +281,24 @@ function setHeroSection(target) {
     contactCard.classList.toggle('show', showContact);
     contactCard.setAttribute('aria-hidden', String(!showContact));
   }
+}
+
+function showWorksContextMenu() {
+  if (!worksContextMenu || !projectSecondArtwork) return;
+  worksPopupActive = true;
+  setHeroSection('projects');
+  window.location.hash = 'projects';
+  worksContextMenu.classList.add('show');
+  worksContextMenu.setAttribute('aria-hidden', 'false');
+  requestAnimationFrame(() => {
+    projectSecondArtwork.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+function hideWorksContextMenu() {
+  if (!worksContextMenu) return;
+  worksContextMenu.classList.remove('show');
+  worksContextMenu.setAttribute('aria-hidden', 'true');
 }
 
 function setHeroText(element, text) {
@@ -321,7 +346,16 @@ archiveButtons.forEach((button) => {
 document.querySelectorAll('a.menu-item, .menu-link, .top-nav a').forEach((item) => {
   item.addEventListener('click', (event) => {
     const target = item.getAttribute('data-target') || 'home';
-    if (target === 'projects') selectedProjectTitle = '';
+    if (item.closest('.works-item')) {
+      event.preventDefault();
+      event.stopPropagation();
+      showWorksContextMenu();
+      return;
+    }
+    if (target === 'projects') {
+      selectedProjectTitle = '';
+      worksPopupActive = false;
+    }
     setHeroSection(target);
     if (target) {
       event.preventDefault();
@@ -333,10 +367,43 @@ document.querySelectorAll('a.menu-item, .menu-link, .top-nav a').forEach((item) 
   });
 });
 
+worksContextMenu?.querySelectorAll('[data-action]').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const action = button.dataset.action;
+    if (action === 'back') {
+      history.back();
+    } else if (action === 'reload') {
+      location.reload();
+    } else if (action === 'bookmark') {
+      try {
+        await navigator.clipboard.writeText(location.href);
+      } catch {
+        interactionLabel.textContent = '링크를 복사할 수 없습니다.';
+        interactionLabel.classList.add('show');
+        setTimeout(() => interactionLabel.classList.remove('show'), 1400);
+      }
+    } else if (action === 'save' || action === 'save-page' || action === 'print') {
+      window.print();
+    }
+    hideWorksContextMenu();
+  });
+});
+
+document.addEventListener('click', (event) => {
+  if (!worksContextMenu?.classList.contains('show')) return;
+  if (worksContextMenu.contains(event.target) || event.target.closest('.works-item')) return;
+  hideWorksContextMenu();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') hideWorksContextMenu();
+});
+
 document.querySelectorAll('.project-detail-item').forEach((projectItem) => {
   const selectProject = () => {
     const projectTitle = projectItem.dataset.projectTitle || '';
     selectedProjectTitle = projectTitle;
+    worksPopupActive = false;
     setHeroSection('projects');
     setHeroTitle(projectTitle === 'MUTANT SEA' ? '心海' : projectTitle);
   };
