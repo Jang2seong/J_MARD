@@ -202,7 +202,9 @@ function setHeroSection(target) {
   document.querySelectorAll('.side-menu .menu-item[data-target]').forEach((item) => {
     const menuTarget = item.getAttribute('data-target');
     const isCurrent = menuTarget === target || (
-      menuTarget === 'archive' && ['painting', 'media', 'projects'].includes(target)
+      menuTarget === 'archive' && ['painting', 'projects'].includes(target)
+    ) || (
+      menuTarget === 'projects' && target === 'media'
     );
     if (isCurrent) {
       item.setAttribute('aria-current', 'page');

@@ -1352,7 +1352,9 @@ img, canvas, video, svg {
 .archive-item:hover .archive-submenu,
 .archive-item:focus-within .archive-submenu,
 .works-item:hover .archive-submenu,
-.works-item:focus-within .archive-submenu {
+.works-item:focus-within .archive-submenu,
+.menu-item[data-target="projects"]:hover .archive-submenu,
+.menu-item[data-target="projects"]:focus-within .archive-submenu {
   max-height: 120px;
   opacity: 1;
   transform: translateY(0);
