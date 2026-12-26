@@ -228,7 +228,15 @@ function setHeroSection(target) {
   const showsWorksContent = showsProjectOverview && worksPopupActive;
   const showsProjectsTitleOnly = showsProjectOverview && !worksPopupActive;
   const showsProjectVideoBackground = showsFluidWorld;
-  setHeroTitle(worksPopupActive && target === 'projects' ? 'WORKS' : section.title);
+  let title = section.title;
+  if (showsWorksContent) {
+    title = 'WORKS';
+  } else if (showsMutantSea) {
+    title = '心海';
+  } else if (showsFluidWorld) {
+    title = selectedProjectTitle;
+  }
+  setHeroTitle(title);
   if (heroSubtitle) {
     const subtitle = showsMutantSea ? 'THE OCEAN WITHIN' : section.subtitle;
     heroSubtitle.hidden = showsProjectsTitleOnly || showsFluidWorld;
@@ -405,7 +413,6 @@ document.querySelectorAll('.project-detail-item').forEach((projectItem) => {
     selectedProjectTitle = projectTitle;
     worksPopupActive = false;
     setHeroSection('projects');
-    setHeroTitle(projectTitle === 'MUTANT SEA' ? '心海' : projectTitle);
   };
 
   projectItem.addEventListener('click', selectProject);
