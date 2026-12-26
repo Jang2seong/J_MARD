@@ -195,7 +195,7 @@ function setHeroSection(target) {
     media: { title: 'MEDIA ART', subtitle: '미디어 아트 아카이브' },
     about: { title: 'PROFILE', subtitle: 'Jang seong Lee' },
     archive: { title: 'ARTIST STATEMENT', subtitle: '작품 아카이브' },
-    projects: { title: 'PROJECTS', subtitle: 'WORK IN PROGRESS' },
+    projects: { title: 'WORK IN PROGRESS', subtitle: '' },
     contact: { title: 'CONTACT', subtitle: 'mail: ssyaaa3578@naver.com' }
   };
 
@@ -238,7 +238,7 @@ function setHeroSection(target) {
   setHeroTitle(title);
   if (heroSubtitle) {
     const subtitle = showsMutantSea ? 'THE OCEAN WITHIN' : section.subtitle;
-    heroSubtitle.hidden = showsFluidWorld;
+    heroSubtitle.hidden = showsProjectsTitleOnly || showsFluidWorld;
     setHeroText(heroSubtitle, showsFluidWorld ? '' : subtitle);
   }
   if (heroSection) heroSection.classList.toggle('hero--section', target !== 'home');
