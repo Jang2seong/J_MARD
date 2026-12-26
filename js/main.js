@@ -231,8 +231,8 @@ function setHeroSection(target) {
   setHeroTitle(worksPopupActive && target === 'projects' ? 'WORKS' : section.title);
   if (heroSubtitle) {
     const subtitle = showsMutantSea ? 'THE OCEAN WITHIN' : section.subtitle;
-    heroSubtitle.hidden = showsProjectsTitleOnly;
-    setHeroText(heroSubtitle, subtitle);
+    heroSubtitle.hidden = showsProjectsTitleOnly || showsFluidWorld;
+    setHeroText(heroSubtitle, showsFluidWorld ? '' : subtitle);
   }
   if (heroSection) heroSection.classList.toggle('hero--section', target !== 'home');
   if (mainArea) {
