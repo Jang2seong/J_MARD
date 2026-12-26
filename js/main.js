@@ -382,7 +382,7 @@ worksContextMenu?.querySelectorAll('[data-action]').forEach((button) => {
         interactionLabel.classList.add('show');
         setTimeout(() => interactionLabel.classList.remove('show'), 1400);
       }
-    } else if (action === 'save' || action === 'save-page' || action === 'print') {
+    } else if (action === 'save' || action === 'print') {
       window.print();
     }
     hideWorksContextMenu();
