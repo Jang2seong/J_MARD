@@ -63,7 +63,6 @@ const sidebar = document.getElementById('mobileSidebar');
 const page = document.querySelector('.page');
 const dividerLine = document.querySelector('.divider-line');
 const projectsMenu = document.querySelector('.menu-item[data-target="projects"]');
-const worksContextMenu = document.getElementById('worksContextMenu');
 const projectSecondArtwork = document.querySelector('.project-second-artwork');
 const imageBase = './images/optimized/';
 const originalImageBase = './images/';
@@ -196,7 +195,7 @@ function setHeroSection(target) {
     media: { title: 'MEDIA ART', subtitle: '미디어 아트 아카이브' },
     about: { title: 'PROFILE', subtitle: 'Jang seong Lee' },
     archive: { title: 'ARTIST STATEMENT', subtitle: '작품 아카이브' },
-    projects: { title: 'PROJECTS', subtitle: '프로젝트' },
+    projects: { title: 'PROJECTS', subtitle: 'WORK IN PROGRESS' },
     contact: { title: 'CONTACT', subtitle: 'mail: ssyaaa3578@naver.com' }
   };
 
@@ -239,7 +238,7 @@ function setHeroSection(target) {
   setHeroTitle(title);
   if (heroSubtitle) {
     const subtitle = showsMutantSea ? 'THE OCEAN WITHIN' : section.subtitle;
-    heroSubtitle.hidden = showsProjectsTitleOnly || showsFluidWorld;
+    heroSubtitle.hidden = showsFluidWorld;
     setHeroText(heroSubtitle, showsFluidWorld ? '' : subtitle);
   }
   if (heroSection) heroSection.classList.toggle('hero--section', target !== 'home');
@@ -291,22 +290,14 @@ function setHeroSection(target) {
   }
 }
 
-function showWorksContextMenu() {
-  if (!worksContextMenu || !projectSecondArtwork) return;
+function showWorksContent() {
+  if (!projectSecondArtwork) return;
   worksPopupActive = true;
   setHeroSection('projects');
   window.location.hash = 'projects';
-  worksContextMenu.classList.add('show');
-  worksContextMenu.setAttribute('aria-hidden', 'false');
   requestAnimationFrame(() => {
     projectSecondArtwork.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-}
-
-function hideWorksContextMenu() {
-  if (!worksContextMenu) return;
-  worksContextMenu.classList.remove('show');
-  worksContextMenu.setAttribute('aria-hidden', 'true');
 }
 
 function setHeroText(element, text) {
@@ -357,7 +348,7 @@ document.querySelectorAll('a.menu-item, .menu-link, .top-nav a').forEach((item) 
     if (item.closest('.works-item')) {
       event.preventDefault();
       event.stopPropagation();
-      showWorksContextMenu();
+      showWorksContent();
       return;
     }
     if (target === 'projects') {
@@ -373,38 +364,6 @@ document.querySelectorAll('a.menu-item, .menu-link, .top-nav a').forEach((item) 
       }
     }
   });
-});
-
-worksContextMenu?.querySelectorAll('[data-action]').forEach((button) => {
-  button.addEventListener('click', async () => {
-    const action = button.dataset.action;
-    if (action === 'back') {
-      history.back();
-    } else if (action === 'reload') {
-      location.reload();
-    } else if (action === 'bookmark') {
-      try {
-        await navigator.clipboard.writeText(location.href);
-      } catch {
-        interactionLabel.textContent = '링크를 복사할 수 없습니다.';
-        interactionLabel.classList.add('show');
-        setTimeout(() => interactionLabel.classList.remove('show'), 1400);
-      }
-    } else if (action === 'save' || action === 'print') {
-      window.print();
-    }
-    hideWorksContextMenu();
-  });
-});
-
-document.addEventListener('click', (event) => {
-  if (!worksContextMenu?.classList.contains('show')) return;
-  if (worksContextMenu.contains(event.target) || event.target.closest('.works-item')) return;
-  hideWorksContextMenu();
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') hideWorksContextMenu();
 });
 
 document.querySelectorAll('.project-detail-item').forEach((projectItem) => {
@@ -427,10 +386,8 @@ window.addEventListener('hashchange', () => {
 });
 
 document.addEventListener('contextmenu', (event) => {
-  if (event.target.closest('.hero-media') || event.target.closest('.painting-left') || event.target.closest('img') || event.target.closest('canvas')) {
-    event.preventDefault();
-  }
-});
+  event.preventDefault();
+}, { capture: true });
 
 document.addEventListener('dragstart', (event) => {
   if (event.target.closest('.painting-left') || event.target.closest('img') || event.target.closest('canvas') || event.target.classList.contains('painting-image')) {
