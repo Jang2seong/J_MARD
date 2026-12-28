@@ -60,6 +60,7 @@ const paintingNext = document.getElementById('paintingNext');
 const mainArea = document.querySelector('.main-area');
 const menuToggle = document.getElementById('mobileMenuToggle');
 const sidebar = document.getElementById('mobileSidebar');
+const mobileViewport = window.matchMedia('(max-width: 700px)');
 const page = document.querySelector('.page');
 const dividerLine = document.querySelector('.divider-line');
 const projectsMenu = document.querySelector('.menu-item[data-target="projects"]');
@@ -98,15 +99,25 @@ function setSidebarOpen(isOpen) {
 }
 
 if (menuToggle && sidebar) {
-  const mobileViewport = window.matchMedia('(max-width: 700px)');
   setSidebarOpen(!mobileViewport.matches);
   mobileViewport.addEventListener('change', () => setSidebarOpen(!mobileViewport.matches));
   menuToggle.addEventListener('click', () => {
     setSidebarOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
   });
-  mainArea?.addEventListener('click', () => setSidebarOpen(false));
+  mainArea?.addEventListener('click', () => {
+    if (mobileViewport.matches) setSidebarOpen(false);
+  });
+  sidebar.addEventListener('click', (event) => {
+    if (mobileViewport.matches && event.target.closest('.menu-item a, a.menu-item, .archive-submenu-link, .project-detail-item')) {
+      setSidebarOpen(false);
+      menuToggle.focus({ preventScroll: true });
+    }
+  });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setSidebarOpen(false);
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setSidebarOpen(false);
+      menuToggle.focus({ preventScroll: true });
+    }
   });
 }
 
@@ -261,17 +272,18 @@ function setHeroSection(target) {
   if (mutantSeaGallery) mutantSeaGallery.setAttribute('aria-hidden', String(!showsMutantSea));
   if (projectBackgroundVideo) {
     if (showsProjectVideoBackground) {
-      const mediaSource = './video/2.mov';
+      const mediaSource = mobileViewport.matches || !projectBackgroundVideo.canPlayType('video/quicktime')
+        ? './video/2-mobile.mp4'
+        : './video/2.mov';
       const posterSource = './video/2-mobile.webp';
       if (projectBackgroundVideo.poster !== new URL(posterSource, location.href).href) {
         projectBackgroundVideo.poster = posterSource;
       }
-      if (!projectBackgroundVideo.currentSrc.endsWith(mediaSource)) {
+      if (projectBackgroundVideo.getAttribute('src') !== mediaSource) {
         projectBackgroundVideo.src = mediaSource;
-        projectBackgroundVideo.load();
       }
       projectBackgroundVideo.play().catch(() => {});
-    } else {
+    } else if (projectBackgroundVideo.hasAttribute('src')) {
       projectBackgroundVideo.pause();
       projectBackgroundVideo.removeAttribute('src');
       projectBackgroundVideo.removeAttribute('poster');

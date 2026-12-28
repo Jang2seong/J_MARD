@@ -459,6 +459,16 @@ img, canvas, video, svg {
   color: #fff;
 }
 
+.page:has(.home-visible) .menu-toggle[aria-expanded="false"] {
+  color: #fff;
+  background: #222;
+}
+
+.menu-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+
 .menu-toggle span {
   display: block;
   width: 22px;
